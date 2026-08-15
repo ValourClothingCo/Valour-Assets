@@ -282,7 +282,7 @@
             justify-content: center;
             gap: 10px;
             min-height: 140px;
-            background-color: #BD332D;
+            background-color: #F593A1;
             border: 2px solid rgba(255, 255, 255, 0.85);
             box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
             border-radius: var(--btn-radius);
@@ -847,7 +847,7 @@
 
 <script>
   const password = prompt("Enter Password to Access:");
-  if (password !== "1973") {
+  if (password !== "0629") {
     alert("Incorrect password. Access denied.");
     document.body.innerHTML = "<h1>Unauthorized Access</h1>";
     window.location.href = "about:blank";
@@ -1069,7 +1069,7 @@
                 { name: "NoraGlo Emerald Green", hex: "#00A859" },
                 { name: "Aron Jet Black Dispersion", hex: "#1A1A1A" },
                 { name: "NoraGlo Fluorescent Pink", hex: "#FF007F" },
-                { name: "NoraGlo Fluorescent Green", hex: "#39FF14" }
+                { name: "NoraGlo Fluorescent Green", hex: "#00FF66" }
             ]
         },
         {
@@ -1096,18 +1096,20 @@
         }
     ];
 
-    // Full Split-Primary Palette initialized by default
+    // Full Split-Primary Palette with Fluorescent Green and Pidilite Blue BGN included
     let baseInks = [
         { id: 1, name: "Pidilite Red G", hex: "#DE2027" },
         { id: 2, name: "Pidilite Yellow 2G", hex: "#FEE715" },
-        { id: 3, name: "Pidilite Cyan / Turquoise", hex: "#0080FF" },
-        { id: 4, name: "Pidilite Magenta B", hex: "#D60270" },
-        { id: 5, name: "Pidilite Royal Blue", hex: "#002FA7" },
-        { id: 6, name: "Pidilite Black B", hex: "#2A2A2D" },
-        { id: 7, name: "Pidilite White Base", hex: "#FFFFFF" }
+        { id: 3, name: "Pidilite Blue BGN", hex: "#0B3C8A" },
+        { id: 4, name: "Pidilite Cyan / Turquoise", hex: "#0080FF" },
+        { id: 5, name: "Pidilite Magenta B", hex: "#D60270" },
+        { id: 6, name: "Pidilite Royal Blue", hex: "#002FA7" },
+        { id: 7, name: "Pidilite Black B", hex: "#2A2A2D" },
+        { id: 8, name: "Pidilite White Base", hex: "#FFFFFF" },
+        { id: 9, name: "Fluo Green", hex: "#00FF66" }
     ];
     let currentMode = 'clear';
-    let nextId = 8;
+    let nextId = 10;
     let puffRatio = 0;
 
     let currentHue = 351 / 360;
@@ -1265,8 +1267,8 @@
         let bl = x * 0.0557 + y * -0.2040 + z * 1.0570;
 
         r = r > 0.0031308 ? 1.055 * Math.pow(r, 1 / 2.4) - 0.055 : 12.92 * r;
-        g = g > 0.0031308 ? 1.055 * Math.pow(r, 1 / 2.4) - 0.055 : 12.92 * r;
-        bl = bl > 0.0031308 ? 1.055 * Math.pow(r, 1 / 2.4) - 0.055 : 12.92 * bl;
+        g = g > 0.0031308 ? 1.055 * Math.pow(g, 1 / 2.4) - 0.055 : 12.92 * g;
+        bl = bl > 0.0031308 ? 1.055 * Math.pow(bl, 1 / 2.4) - 0.055 : 12.92 * bl;
 
         return {
             r: Math.round(Math.max(0, Math.min(255, r * 255))),
