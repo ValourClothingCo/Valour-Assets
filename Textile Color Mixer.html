@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valour Ink Formulator</title>
+    <link rel="icon" type="image/png" href="https://cdn.shopify.com/s/files/1/0753/3681/0771/files/Icon_Logo_Black.png?v=1783509881">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-page: #F1F1F1;
+            --bg-card: #E6E6E6;
+            --bg-input: #FFFFFF;
+            --text-main: #0E0E0E;
+            --sec-1: #01BAEF;
+            --sec-2: #00799C;
+            --outline: #C1BFBF;
+            --badge-radius: 40px;
+            --btn-radius: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            line-height: normal;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            padding: 40px 20px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Header & Logo */
+        .brand-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 35px;
+            text-align: center;
+        }
+
+        .brand-logo {
+            max-height: 48px;
+            width: auto;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 48px;
+            line-height: 1.1;
+            text-transform: uppercase;
+            letter-spacing: normal;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        h2 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 24px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--outline);
+            padding-bottom: 8px;
+        }
+
+        /* Buttons & Toggles */
+        .btn-primary {
+            background-color: var(--sec-1);
+            color: #FFFFFF;
+            border: 1px solid var(--sec-2);
+            border-radius: var(--btn-radius);
+            padding: 10px 18px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: opacity 0.15s ease;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .btn-secondary {
+            background-color: rgba(0, 0, 0, 0.06);
+            color: #000000;
+            border: 1px solid var(--sec-2);
+            border-radius: var(--btn-radius);
+            padding: 8px 14px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+
+        .pill-toggle-group {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .pill-btn {
+            border: 1px solid var(--outline);
+            background: var(--bg-card);
+            color: var(--text-main);
+            padding: 10px 24px;
+            border-radius: var(--badge-radius);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .pill-btn.active {
+            background: var(--sec-1);
+            color: #FFFFFF;
+            border-color: var(--sec-2);
+        }
+
+        /* Layout Panels */
+        .sections-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 820px) {
+            .sections-grid {
+                grid-template-columns: 1fr;
+            }
+            h1 {
+                font-size: 38px;
+            }
+        }
+
+        .panel {
+            background-color: var(--bg-card);
+            border: 1px solid var(--outline);
+            padding: 24px;
+            border-radius: var(--btn-radius);
+        }
+
+        /* Input Controls */
+        .color-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            background: var(--bg-page);
+            border: 1px solid var(--outline);
+            padding: 8px;
+            border-radius: var(--btn-radius);
+        }
+
+        .color-picker-native {
+            width: 40px;
+            height: 36px;
+            border: 1px solid var(--outline);
+            border-radius: 4px;
+            cursor: pointer;
+            background: none;
+            padding: 0;
+        }
+
+        .text-input, .select-input {
+            background: var(--bg-input);
+            border: 1px solid var(--outline);
+            color: var(--text-main);
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-family: 'Inter', monospace;
+            font-size: 13px;
+        }
+
+        .select-input {
+            width: 100%;
+            margin-bottom: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .target-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background: var(--bg-page);
+            border: 1px solid var(--outline);
+            border-radius: var(--btn-radius);
+        }
+
+        .preview-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px solid var(--text-main);
+        }
+
+        /* Control Blocks */
+        .control-block {
+            margin-top: 15px;
+            background: var(--bg-page);
+            padding: 14px 16px;
+            border-radius: var(--btn-radius);
+            border: 1px solid var(--outline);
+        }
+
+        .control-block-header {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Results & Accuracy */
+        .results-panel {
+            margin-top: 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--outline);
+            padding: 24px;
+            border-radius: var(--btn-radius);
+        }
+
+        .accuracy-badge {
+            display: inline-block;
+            background: var(--sec-1);
+            color: #FFFFFF;
+            padding: 2px 12px;
+            border-radius: var(--badge-radius);
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            margin-left: 8px;
+        }
+
+        .match-bar-track {
+            background: var(--bg-page);
+            border: 1px solid var(--outline);
+            height: 14px;
+            border-radius: var(--badge-radius);
+            overflow: hidden;
+            margin: 10px 0 20px 0;
+        }
+
+        .match-bar-fill {
+            background: var(--sec-1);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .recipe-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .recipe-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-page);
+            border: 1px solid var(--outline);
+            border-left-width: 8px;
+            padding: 12px 16px;
+            border-radius: var(--btn-radius);
+            font-size: 14px;
+        }
+
+        .recipe-metrics {
+            font-family: 'Inter', monospace;
+            font-weight: 600;
+        }
+
+        .puff-item {
+            border-left-color: #00799C !important;
+            background: #FAFAFA;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header class="brand-header">
+        <img src="https://cdn.shopify.com/s/files/1/0753/3681/0771/files/Text_Logo_normal_45a2875e-4284-4501-b001-34266a58f0d0.png?v=1773655572" alt="Valour Clothing Co." class="brand-logo">
+        <h1>Valour Ink Formulator</h1>
+    </header>
+
+    <!-- Base Formulation Modes -->
+    <div class="pill-toggle-group">
+        <button class="pill-btn active" id="mode-clear" onclick="setMode('clear')">Standard Clear Base (Light Garment)</button>
+        <button class="pill-btn" id="mode-khadi" onclick="setMode('khadi')">Khadi / Opaque White Base (Dark Garment)</button>
+        <button class="pill-btn" id="mode-puff" onclick="setMode('puff')">3D High-Density / Puff Base</button>
+    </div>
+
+    <div class="sections-grid">
+        <!-- Available Base Inks -->
+        <div class="panel">
+            <h2>Active Ink Inventory</h2>
+            
+            <label style="font-size:12px; font-weight:600; text-transform:uppercase; margin-bottom:4px; display:block;">Quick-Add From Indian & Global Brand Libraries</label>
+            <select class="select-input" onchange="addLibraryInk(this.value); this.selectedIndex = 0;">
+                <option value="" disabled selected>-- Select Pigment / Paste from Brand Library --</option>
+                
+                <optgroup label="Pidilite Industries (Texcron / Fevicryl Industrial)">
+                    <option value="#DE2027|Pidilite Texcron Fine Red G">Pidilite Texcron Fine Red G (#DE2027)</option>
+                    <option value="#FFDD00|Pidilite Texcron Yellow 2G">Pidilite Texcron Yellow 2G (#FFDD00)</option>
+                    <option value="#0B3C8A|Pidilite Texcron Blue BGN">Pidilite Texcron Blue BGN (#0B3C8A)</option>
+                    <option value="#008040|Pidilite Texcron Green G">Pidilite Texcron Green G (#008040)</option>
+                    <option value="#1F1F21|Pidilite Texcron Black BR">Pidilite Texcron Black BR (#1F1F21)</option>
+                    <option value="#E65A1E|Pidilite Texcron Orange GR">Pidilite Texcron Orange GR (#E65A1E)</option>
+                    <option value="#6F2C82|Pidilite Texcron Violet B">Pidilite Texcron Violet B (#6F2C82)</option>
+                    <option value="#843B20|Pidilite Texcron Brown 2R">Pidilite Texcron Brown 2R (#843B20)</option>
+                    <option value="#FFFFFF|Pidilite Binder White / Khadi Base">Pidilite Binder White / Khadi Base (#FFFFFF)</option>
+                </optgroup>
+
+                <optgroup label="Aron Universal (NoraGlo / Industrial Dispersions)">
+                    <option value="#E72C35|NoraGlo Scarlet Red AR">NoraGlo Scarlet Red AR (#E72C35)</option>
+                    <option value="#FFE800|NoraGlo Golden Yellow">NoraGlo Golden Yellow (#FFE800)</option>
+                    <option value="#005B94|NoraGlo Royal Blue R">NoraGlo Royal Blue R (#005B94)</option>
+                    <option value="#00A859|NoraGlo Emerald Green">NoraGlo Emerald Green (#00A859)</option>
+                    <option value="#1A1A1A|Aron Jet Black Dispersion">Aron Jet Black Dispersion (#1A1A1A)</option>
+                    <option value="#FF007F|NoraGlo Fluorescent Pink">NoraGlo Fluorescent Pink (#FF007F)</option>
+                    <option value="#39FF14|NoraGlo Fluorescent Green">NoraGlo Fluorescent Green (#39FF14)</option>
+                </optgroup>
+
+                <optgroup label="CHT India (Bezaprint / Tubifast Sustainable System)">
+                    <option value="#D81920|CHT Bezaprint Red TT">CHT Bezaprint Red TT (#D81920)</option>
+                    <option value="#FAD201|CHT Bezaprint Yellow RR">CHT Bezaprint Yellow RR (#FAD201)</option>
+                    <option value="#0E4C92|CHT Bezaprint Blue BT">CHT Bezaprint Blue BT (#0E4C92)</option>
+                    <option value="#007A3D|CHT Bezaprint Green B">CHT Bezaprint Green B (#007A3D)</option>
+                    <option value="#101010|CHT Bezaprint Black N">CHT Bezaprint Black N (#101010)</option>
+                    <option value="#FDFDFD|CHT Tubifast White Base">CHT Tubifast White Base (#FDFDFD)</option>
+                </optgroup>
+
+                <optgroup label="Local Chemical Houses (Kadam Colors / Darshan Tex-Chem)">
+                    <option value="#C41E3A|Kadam Concentrated Crimson">Kadam Concentrated Crimson (#C41E3A)</option>
+                    <option value="#F5C71A|Kadam Lemon Yellow">Kadam Lemon Yellow (#F5C71A)</option>
+                    <option value="#003153|Kadam Prussian Blue">Kadam Prussian Blue (#003153)</option>
+                    <option value="#222222|Darshan Ready Jet Black">Darshan Ready Jet Black (#222222)</option>
+                    <option value="#FFFFFF|Darshan Standard Khadi White 555">Darshan Standard Khadi White 555 (#FFFFFF)</option>
+                    <option value="#808080|Regional High-Viscosity Clear Binder">Regional High-Viscosity Clear Binder (#808080)</option>
+                </optgroup>
+            </select>
+
+            <div id="bases-list"></div>
+            <button class="btn-secondary" style="width: 100%; margin-top: 10px;" onclick="addNewBaseRow()">+ Add Custom Ink Base</button>
+        </div>
+
+        <!-- Target Destination & Batch Parameters -->
+        <div class="panel">
+            <h2>Target & Mixing Parameters</h2>
+            <div class="target-box">
+                <input type="color" id="target-picker" class="color-picker-native" style="width: 100px; height: 50px;" value="#BD332D" oninput="updateTargetFromPicker(this.value)">
+                <input type="text" id="target-hex" class="text-input" style="text-align: center; font-size: 15px; font-weight: 700; width: 120px;" value="#BD332D" oninput="updateTargetFromText(this.value)">
+                
+                <div style="text-align: center; margin-top: 5px;">
+                    <span style="font-size: 12px; font-weight: 600; text-transform: uppercase;">Color Target</span>
+                    <div id="target-preview" class="preview-circle" style="background-color: #BD332D; margin-top: 5px;"></div>
+                </div>
+            </div>
+
+            <!-- Batch Weight Settings -->
+            <div class="control-block">
+                <div class="control-block-header">
+                    <span>Batch Target Volume</span>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <input type="number" id="batch-weight" class="text-input" value="1000" min="1" style="flex-grow:1; text-align:center; font-weight:700;" oninput="calculateOptimalRecipe()">
+                    <select id="batch-unit" class="text-input" style="padding: 7px 8px;" onchange="calculateOptimalRecipe()">
+                        <option value="g" selected>Grams (g)</option>
+                        <option value="kg">Kilograms (kg)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Puff Additive Controls -->
+            <div class="control-block" id="puff-control-box">
+                <div class="control-block-header">
+                    <span>Clear Puff Base Ratio</span>
+                    <span id="puff-ratio-label" style="font-weight:700; color:var(--sec-2);">20% (Standard Puff)</span>
+                </div>
+                <input type="range" id="puff-ratio" min="0" max="40" step="1" value="20" style="width:100%; accent-color: var(--sec-1); cursor:pointer;" oninput="updatePuffRatio(this.value)">
+                <div style="display:flex; justify-content:space-between; font-size:11px; color:#666; margin-top:4px;">
+                    <span>0% (Flat)</span>
+                    <span>15-20% (Subtle 3D)</span>
+                    <span>30-40% (Max Foam)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Production Recipe Results -->
+    <div class="results-panel">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+            <h2>Production Mixing Sheet</h2>
+            <div>
+                <span style="font-size: 13px; font-weight: 600;">Match Accuracy:</span>
+                <span id="match-score" class="accuracy-badge">0%</span>
+            </div>
+        </div>
+
+        <div class="match-bar-track">
+            <div id="match-bar" class="match-bar-fill"></div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 24px; margin-bottom: 20px;">
+            <div style="text-align: center;">
+                <span style="font-size: 12px; font-weight: 600; text-transform: uppercase;">Mix Simulation</span>
+                <div id="mix-preview" class="preview-circle" style="background-color: #000; margin-top: 5px;"></div>
+            </div>
+            <div style="flex-grow: 1;">
+                <ul id="recipe-output" class="recipe-list"></ul>
+            </div>
+        </div>
+
+        <button class="btn-primary" style="width: 100%; padding: 14px; font-size: 15px;" onclick="copyRecipeToClipboard()">📋 Copy Production Mixing Sheet</button>
+    </div>
+</div>
+
+<script>
+    let baseInks = [
+        { id: 1, name: "Pidilite Red G", hex: "#DE2027" },
+        { id: 2, name: "Pidilite Yellow 2G", hex: "#FFDD00" },
+        { id: 3, name: "Pidilite Blue BGN", hex: "#0B3C8A" },
+        { id: 4, name: "Pidilite Black BR", hex: "#1F1F21" },
+        { id: 5, name: "Pidilite White Base", hex: "#FFFFFF" }
+    ];
+    let currentMode = 'clear';
+    let nextId = 6;
+    let puffRatio = 20;
+
+    function hexToRgb(hex) {
+        let c = hex.replace(/^#/, '');
+        if (c.length === 3) c = c.split('').map(x => x + x).join('');
+        let num = parseInt(c, 16);
+        return num ? { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 } : { r: 0, g: 0, b: 0 };
+    }
+
+    function rgbToHex(r, g, b) {
+        return "#" + [r, g, b].map(x => {
+            const h = Math.round(Math.max(0, Math.min(255, x))).toString(16);
+            return h.length === 1 ? "0" + h : h;
+        }).join("").toUpperCase();
+    }
+
+    function rgbToLinear(val) {
+        let v = val / 255;
+        return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    }
+
+    function linearToRgb(val) {
+        let v = Math.max(0, Math.min(1, val));
+        let s = v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055;
+        return Math.round(s * 255);
+    }
+
+    function mixKubelkaMunk(components) {
+        let total = components.reduce((a, b) => a + b.weight, 0);
+        if (total <= 0) return { r: 255, g: 255, b: 255 };
+
+        let avgKS = [0, 0, 0];
+        components.forEach(c => {
+            if (c.weight <= 0) return;
+            let rgb = hexToRgb(c.hex);
+            let w = c.weight / total;
+            [rgb.r, rgb.g, rgb.b].forEach((ch, idx) => {
+                let R = Math.max(0.001, Math.min(0.999, rgbToLinear(ch)));
+                let ks = Math.pow(1 - R, 2) / (2 * R);
+                avgKS[idx] += ks * w;
+            });
+        });
+
+        let out = avgKS.map(ks => {
+            let R = 1 + ks - Math.sqrt(Math.pow(ks, 2) + 2 * ks);
+            return linearToRgb(R);
+        });
+
+        return { r: out[0], g: out[1], b: out[2] };
+    }
+
+    function getDeltaE(c1, c2) {
+        let rmean = (c1.r + c2.r) / 2;
+        let r = c1.r - c2.r;
+        let g = c1.g - c2.g;
+        let b = c1.b - c2.b;
+        return Math.sqrt((((512 + rmean) * r * r) >> 8) + 4 * g * g + (((767 - rmean) * b * b) >> 8));
+    }
+
+    function renderBases() {
+        const listContainer = document.getElementById("bases-list");
+        listContainer.innerHTML = "";
+        baseInks.forEach(ink => {
+            const row = document.createElement("div");
+            row.className = "color-row";
+            row.innerHTML = `
+                <input type="color" class="color-picker-native" value="${ink.hex}" oninput="updateBaseHex(${ink.id}, this.value)">
+                <input type="text" class="text-input" style="flex-grow:1; font-weight:600;" value="${ink.hex}" oninput="updateBaseHex(${ink.id}, this.value)">
+                <span style="font-size:11px; color:#555; max-width:120px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${ink.name || ''}</span>
+                <button class="btn-secondary" style="padding: 6px 10px; border-color: var(--outline);" onclick="removeBaseRow(${ink.id})">✕</button>
+            `;
+            listContainer.appendChild(row);
+        });
+        calculateOptimalRecipe();
+    }
+
+    function addNewBaseRow() {
+        baseInks.push({ id: nextId++, name: "Custom Base", hex: "#FFFFFF" });
+        renderBases();
+    }
+
+    function addLibraryInk(val) {
+        if (!val) return;
+        const [hex, name] = val.split("|");
+        baseInks.push({ id: nextId++, name: name, hex: hex.toUpperCase() });
+        renderBases();
+    }
+
+    function removeBaseRow(id) {
+        if (baseInks.length <= 1) return;
+        baseInks = baseInks.filter(ink => ink.id !== id);
+        renderBases();
+    }
+
+    function updateBaseHex(id, value) {
+        let ink = baseInks.find(i => i.id === id);
+        if (ink && value.length === 7) {
+            ink.hex = value.toUpperCase();
+            calculateOptimalRecipe();
+        }
+    }
+
+    function updateTargetFromPicker(val) {
+        document.getElementById("target-hex").value = val.toUpperCase();
+        document.getElementById("target-preview").style.backgroundColor = val;
+        calculateOptimalRecipe();
+    }
+
+    function updateTargetFromText(val) {
+        if (val.length === 7 && val.startsWith("#")) {
+            document.getElementById("target-picker").value = val;
+            document.getElementById("target-preview").style.backgroundColor = val;
+            calculateOptimalRecipe();
+        }
+    }
+
+    function updatePuffRatio(val) {
+        puffRatio = parseInt(val, 10);
+        document.getElementById("puff-ratio-label").innerText = `${puffRatio}% (${puffRatio === 0 ? 'No Puff' : puffRatio <= 20 ? 'Standard 3D' : 'Heavy Foam'})`;
+        calculateOptimalRecipe();
+    }
+
+    function setMode(mode) {
+        currentMode = mode;
+        document.getElementById("mode-clear").classList.toggle("active", mode === 'clear');
+        document.getElementById("mode-khadi").classList.toggle("active", mode === 'khadi');
+        document.getElementById("mode-puff").classList.toggle("active", mode === 'puff');
+
+        // Automatically configure puff ratio slider visibility/emphasis
+        const puffBox = document.getElementById("puff-control-box");
+        if (mode === 'puff') {
+            puffBox.style.borderColor = "var(--sec-1)";
+            if (puffRatio === 0) {
+                puffRatio = 20;
+                document.getElementById("puff-ratio").value = 20;
+                updatePuffRatio(20);
+            }
+        } else {
+            puffBox.style.borderColor = "var(--outline)";
+        }
+
+        calculateOptimalRecipe();
+    }
+
+    function calculateOptimalRecipe() {
+        const targetHex = document.getElementById("target-hex").value;
+        const targetRgb = hexToRgb(targetHex);
+
+        let bestWeights = baseInks.map(() => 0);
+        let bestDistance = Infinity;
+        let bestRgb = { r: 255, g: 255, b: 255 };
+
+        // 1. Single Base Check
+        for (let i = 0; i < baseInks.length; i++) {
+            let weights = baseInks.map((_, idx) => (idx === i ? 1 : 0));
+            let mixed = hexToRgb(baseInks[i].hex);
+            let dist = getDeltaE(targetRgb, mixed);
+            if (dist < bestDistance) {
+                bestDistance = dist;
+                bestWeights = weights;
+                bestRgb = mixed;
+            }
+        }
+
+        // 2. High-Density Pairwise Blends
+        if (bestDistance > 0.5) {
+            for (let i = 0; i < baseInks.length; i++) {
+                for (let j = i + 1; j < baseInks.length; j++) {
+                    for (let step = 1; step <= 99; step += 2) {
+                        let w1 = step / 100;
+                        let w2 = (100 - step) / 100;
+                        let comps = [
+                            { hex: baseInks[i].hex, weight: w1 },
+                            { hex: baseInks[j].hex, weight: w2 }
+                        ];
+                        let mixed = mixKubelkaMunk(comps);
+                        let dist = getDeltaE(targetRgb, mixed);
+                        if (dist < bestDistance) {
+                            bestDistance = dist;
+                            bestWeights = baseInks.map((_, idx) => idx === i ? w1 : (idx === j ? w2 : 0));
+                            bestRgb = mixed;
+                        }
+                    }
+                }
+            }
+        }
+
+        // 3. 3-Ink Combinations
+        if (bestDistance > 1.5) {
+            for (let i = 0; i < baseInks.length; i++) {
+                for (let j = i + 1; j < baseInks.length; j++) {
+                    for (let k = j + 1; k < baseInks.length; k++) {
+                        for (let p1 = 5; p1 <= 85; p1 += 10) {
+                            for (let p2 = 5; p2 <= (95 - p1); p2 += 10) {
+                                let p3 = 100 - p1 - p2;
+                                let comps = [
+                                    { hex: baseInks[i].hex, weight: p1 / 100 },
+                                    { hex: baseInks[j].hex, weight: p2 / 100 },
+                                    { hex: baseInks[k].hex, weight: p3 / 100 }
+                                ];
+                                let mixed = mixKubelkaMunk(comps);
+                                let dist = getDeltaE(targetRgb, mixed);
+                                if (dist < bestDistance) {
+                                    bestDistance = dist;
+                                    bestWeights = baseInks.map((_, idx) => {
+                                        if (idx === i) return p1 / 100;
+                                        if (idx === j) return p2 / 100;
+                                        if (idx === k) return p3 / 100;
+                                        return 0;
+                                    });
+                                    bestRgb = mixed;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Accuracy Score Calculation
+        let accuracyPct = Math.max(0, Math.min(100, Math.round(100 - (bestDistance / 3.0))));
+        if (bestDistance <= 0.8) accuracyPct = 100;
+
+        document.getElementById("match-score").innerText = `${accuracyPct}%`;
+        document.getElementById("match-bar").style.width = `${accuracyPct}%`;
+        document.getElementById("mix-preview").style.backgroundColor = rgbToHex(bestRgb.r, bestRgb.g, bestRgb.b);
+
+        // Production Scaling Calculations
+        const batchVal = parseFloat(document.getElementById("batch-weight").value) || 100;
+        const unit = document.getElementById("batch-unit").value;
+        const totalGrams = unit === 'kg' ? batchVal * 1000 : batchVal;
+
+        const effectivePuffPercent = (currentMode === 'puff' || puffRatio > 0) ? puffRatio : 0;
+        const pigmentMixFraction = (100 - effectivePuffPercent) / 100;
+
+        const recipeOutput = document.getElementById("recipe-output");
+        recipeOutput.innerHTML = "";
+
+        // Add Puff Additive Row if applicable
+        if (effectivePuffPercent > 0) {
+            let puffGrams = totalGrams * (effectivePuffPercent / 100);
+            let puffDisplay = unit === 'kg' 
+                ? `${(puffGrams / 1000).toFixed(3)} kg` 
+                : `${puffGrams.toFixed(1)} g`;
+
+            const puffLi = document.createElement("li");
+            puffLi.className = "recipe-item puff-item";
+            puffLi.innerHTML = `
+                <div>
+                    <strong style="font-family:'Barlow Condensed', sans-serif; font-size:18px;">CLEAR PUFF BASE / EXPANDING BINDER</strong>
+                    <span style="color:#555; margin-left:6px; font-size:12px;">(${effectivePuffPercent} Parts)</span>
+                </div>
+                <div class="recipe-metrics">
+                    <span>${effectivePuffPercent}%</span> | <span style="color:var(--sec-2);">${puffDisplay}</span>
+                </div>
+            `;
+            recipeOutput.appendChild(puffLi);
+        }
+
+        // Color Pigment Inks
+        let sumWeights = bestWeights.reduce((a, b) => a + b, 0) || 1;
+        let fractions = bestWeights.map(w => w / sumWeights);
+
+        baseInks.forEach((ink, idx) => {
+            let frac = fractions[idx];
+            if (frac > 0.005) {
+                let actualFraction = frac * pigmentMixFraction;
+                let actualPct = (actualFraction * 100).toFixed(1);
+                let actualParts = Math.round(actualFraction * 100);
+                let weightVal = actualFraction * totalGrams;
+                let weightDisplay = unit === 'kg' 
+                    ? `${(weightVal / 1000).toFixed(3)} kg` 
+                    : `${weightVal.toFixed(1)} g`;
+
+                const li = document.createElement("li");
+                li.className = "recipe-item";
+                li.style.borderLeftColor = ink.hex;
+                li.innerHTML = `
+                    <div>
+                        <strong style="font-family:'Barlow Condensed', sans-serif; font-size:18px;">${ink.name ? ink.name + ' ' : ''}[${ink.hex}]</strong>
+                        <span style="color:#555; margin-left:6px; font-size:12px;">(${actualParts} Parts)</span>
+                    </div>
+                    <div class="recipe-metrics">
+                        <span>${actualPct}%</span> | <span style="color:var(--sec-2);">${weightDisplay}</span>
+                    </div>
+                `;
+                recipeOutput.appendChild(li);
+            }
+        });
+    }
+
+    function copyRecipeToClipboard() {
+        const items = document.querySelectorAll("#recipe-output li");
+        const batchVal = document.getElementById("batch-weight").value;
+        const unit = document.getElementById("batch-unit").value;
+        
+        let txt = `VALOUR INK FORMULATION SHEET\n`;
+        txt += `System Mode: ${currentMode.toUpperCase()}\n`;
+        txt += `Target Spec: ${document.getElementById("target-hex").value}\n`;
+        txt += `Batch Total: ${batchVal} ${unit}\n`;
+        txt += `Puff Ratio: ${puffRatio}%\n`;
+        txt += `Match Rating: ${document.getElementById("match-score").innerText}\n`;
+        txt += `---------------------------------------\n`;
+        items.forEach(i => {
+            txt += `${i.innerText.replace(/\n/g, ' ')}\n`;
+        });
+        navigator.clipboard.writeText(txt).then(() => alert("Production mixing recipe copied to clipboard!"));
+    }
+
+    window.onload = renderBases;
+</script>
+</body>
+</html>
