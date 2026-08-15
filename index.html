@@ -310,6 +310,16 @@
 </head>
 <body>
 
+<script>
+  const password = prompt("Enter Password to Access:");
+  if (password !== "0629") {
+    alert("Incorrect password. Access denied.");
+    document.body.innerHTML = "<h1>Unauthorized Access</h1>";
+    window.location.href = "about:blank"; // Redirects away
+  }
+</script>
+
+
 <div class="container">
     <header class="brand-header">
         <img src="https://cdn.shopify.com/s/files/1/0753/3681/0771/files/Text_Logo_normal_45a2875e-4284-4501-b001-34266a58f0d0.png?v=1773655572" alt="Valour Clothing Co." class="brand-logo">
