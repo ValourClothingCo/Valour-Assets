@@ -45,7 +45,7 @@
         html, body {
             width: 100%;
             max-width: 100%;
-            overflow-x: hidden; /* Prevents mobile right-side clipping */
+            overflow-x: hidden;
             background-color: var(--bg-page);
         }
 
@@ -206,7 +206,34 @@
             padding: 24px;
             border-radius: var(--btn-radius);
             width: 100%;
-            min-width: 0; /* Prevents flex/grid blowouts */
+            min-width: 0;
+        }
+
+        /* Glass Trigger for Library Modal */
+        .library-trigger-btn {
+            width: 100%;
+            margin-bottom: 14px;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            color: var(--text-main);
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            transition: all 0.15s ease;
+        }
+
+        .library-trigger-btn:hover {
+            background: rgba(255, 255, 255, 0.95);
+            border-color: var(--sec-1);
         }
 
         .color-row {
@@ -235,7 +262,7 @@
             flex-shrink: 0;
         }
 
-        .text-input, .select-input {
+        .text-input {
             background: rgba(255, 255, 255, 0.75);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
@@ -247,14 +274,6 @@
             font-size: 14px;
             min-height: 40px;
             min-width: 0;
-        }
-
-        .select-input {
-            width: 100%;
-            margin-bottom: 12px;
-            font-family: 'Inter', sans-serif;
-            font-size: 13px;
-            font-weight: 500;
         }
 
         /* Target Interactive Preview Box */
@@ -289,14 +308,14 @@
             padding: 10px 16px;
         }
 
-        /* Responsive Modal Dialog */
+        /* Full Viewport Modal Overlay with Backdrop Blur */
         .modal-backdrop {
             display: none;
             position: fixed;
             inset: 0;
             background: rgba(0, 0, 0, 0.45);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             z-index: 99999;
             align-items: center;
             justify-content: center;
@@ -310,6 +329,7 @@
             opacity: 1;
         }
 
+        /* Glass Modal Architecture (Matching Size Guide Modal) */
         .glass-picker-modal {
             width: 100%;
             max-width: 360px;
@@ -324,6 +344,11 @@
             transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
             max-height: 90vh;
             overflow-y: auto;
+        }
+
+        /* Expanded Modal For Brand Library */
+        .glass-library-modal {
+            max-width: 480px;
         }
 
         .modal-backdrop.active .glass-picker-modal {
@@ -472,6 +497,99 @@
             color: #222;
             margin-top: 4px;
             display: block;
+        }
+
+        /* Brand Library List & Filter Inside Glass Modal */
+        .library-search-input {
+            width: 100%;
+            margin-bottom: 12px;
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            color: var(--text-main);
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .library-scroll-container {
+            max-height: 340px;
+            overflow-y: auto;
+            padding-right: 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .library-scroll-container::-webkit-scrollbar {
+            width: 5px;
+        }
+        .library-scroll-container::-webkit-scrollbar-thumb {
+            background: rgba(0,0,0,0.15);
+            border-radius: 10px;
+        }
+
+        .library-brand-group h3 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 800;
+            color: var(--sec-2);
+            margin-bottom: 6px;
+            padding-left: 2px;
+        }
+
+        .library-item-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9px 12px;
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 6px;
+            transition: all 0.15s ease;
+        }
+
+        .library-item-row:hover {
+            background: rgba(255, 255, 255, 0.9);
+            border-color: var(--sec-1);
+            transform: translateX(2px);
+        }
+
+        .library-item-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .library-swatch-sm {
+            width: 22px;
+            height: 22px;
+            border-radius: 4px;
+            border: 1px solid rgba(0, 0, 0, 0.15);
+            flex-shrink: 0;
+        }
+
+        .library-item-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .library-item-hex {
+            font-family: 'Inter', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            color: #555;
+            background: rgba(0,0,0,0.06);
+            padding: 3px 6px;
+            border-radius: 4px;
         }
 
         .preview-circle {
@@ -735,7 +853,7 @@
 
 <script>
   const password = prompt("Enter Password to Access:");
-  if (password !== "1973") {
+  if (password !== "0629") {
     alert("Incorrect password. Access denied.");
     document.body.innerHTML = "<h1>Unauthorized Access</h1>";
     window.location.href = "about:blank";
@@ -760,50 +878,11 @@
         <div class="glass-panel">
             <h2>Active Ink Inventory</h2>
             
-            <label style="font-size:12px; font-weight:600; text-transform:uppercase; margin-bottom:6px; display:block;">Quick-Add From Indian & Global Brand Libraries</label>
-            <select class="select-input" onchange="addLibraryInk(this.value); this.selectedIndex = 0;">
-                <option value="" disabled selected>-- Select Pigment / Paste from Brand Library --</option>
-                
-                <optgroup label="Pidilite Industries (Texcron / Fevicryl Industrial)">
-                    <option value="#DE2027|Pidilite Texcron Fine Red G">Pidilite Texcron Fine Red G (#DE2027)</option>
-                    <option value="#FFDD00|Pidilite Texcron Yellow 2G">Pidilite Texcron Yellow 2G (#FFDD00)</option>
-                    <option value="#0B3C8A|Pidilite Texcron Blue BGN">Pidilite Texcron Blue BGN (#0B3C8A)</option>
-                    <option value="#008040|Pidilite Texcron Green G">Pidilite Texcron Green G (#008040)</option>
-                    <option value="#1F1F21|Pidilite Texcron Black BR">Pidilite Texcron Black BR (#1F1F21)</option>
-                    <option value="#E65A1E|Pidilite Texcron Orange GR">Pidilite Texcron Orange GR (#E65A1E)</option>
-                    <option value="#6F2C82|Pidilite Texcron Violet B">Pidilite Texcron Violet B (#6F2C82)</option>
-                    <option value="#843B20|Pidilite Texcron Brown 2R">Pidilite Texcron Brown 2R (#843B20)</option>
-                    <option value="#FFFFFF|Pidilite Binder White / Khadi Base">Pidilite Binder White / Khadi Base (#FFFFFF)</option>
-                </optgroup>
-
-                <optgroup label="Aron Universal (NoraGlo / Industrial Dispersions)">
-                    <option value="#E72C35|NoraGlo Scarlet Red AR">NoraGlo Scarlet Red AR (#E72C35)</option>
-                    <option value="#FFE800|NoraGlo Golden Yellow">NoraGlo Golden Yellow (#FFE800)</option>
-                    <option value="#005B94|NoraGlo Royal Blue R">NoraGlo Royal Blue R (#005B94)</option>
-                    <option value="#00A859|NoraGlo Emerald Green">NoraGlo Emerald Green (#00A859)</option>
-                    <option value="#1A1A1A|Aron Jet Black Dispersion">Aron Jet Black Dispersion (#1A1A1A)</option>
-                    <option value="#FF007F|NoraGlo Fluorescent Pink">NoraGlo Fluorescent Pink (#FF007F)</option>
-                    <option value="#39FF14|NoraGlo Fluorescent Green">NoraGlo Fluorescent Green (#39FF14)</option>
-                </optgroup>
-
-                <optgroup label="CHT India (Bezaprint / Tubifast Sustainable System)">
-                    <option value="#D81920|CHT Bezaprint Red TT">CHT Bezaprint Red TT (#D81920)</option>
-                    <option value="#FAD201|CHT Bezaprint Yellow RR">CHT Bezaprint Yellow RR (#FAD201)</option>
-                    <option value="#0E4C92|CHT Bezaprint Blue BT">CHT Bezaprint Blue BT (#0E4C92)</option>
-                    <option value="#007A3D|CHT Bezaprint Green B">CHT Bezaprint Green B (#007A3D)</option>
-                    <option value="#101010|CHT Bezaprint Black N">CHT Bezaprint Black N (#101010)</option>
-                    <option value="#FDFDFD|CHT Tubifast White Base">CHT Tubifast White Base (#FDFDFD)</option>
-                </optgroup>
-
-                <optgroup label="Local Chemical Houses (Kadam Colors / Darshan Tex-Chem)">
-                    <option value="#C41E3A|Kadam Concentrated Crimson">Kadam Concentrated Crimson (#C41E3A)</option>
-                    <option value="#F5C71A|Kadam Lemon Yellow">Kadam Lemon Yellow (#F5C71A)</option>
-                    <option value="#003153|Kadam Prussian Blue">Kadam Prussian Blue (#003153)</option>
-                    <option value="#222222|Darshan Ready Jet Black">Darshan Ready Jet Black (#222222)</option>
-                    <option value="#FFFFFF|Darshan Standard Khadi White 555">Darshan Standard Khadi White 555 (#FFFFFF)</option>
-                    <option value="#808080|Regional High-Viscosity Clear Binder">Regional High-Viscosity Clear Binder (#808080)</option>
-                </optgroup>
-            </select>
+            <label style="font-size:12px; font-weight:600; text-transform:uppercase; margin-bottom:6px; display:block;">Pigment & Base Presets</label>
+            <button class="library-trigger-btn" onclick="openLibraryModal()">
+                <span>📚 Browse Brand Ink Libraries</span>
+                <span style="font-family:'Barlow Condensed', sans-serif; font-size:16px; color:var(--sec-2);">OPEN ➔</span>
+            </button>
 
             <div id="bases-list"></div>
             <button class="btn-secondary" style="width: 100%; margin-top: 10px;" onclick="addNewBaseRow()">+ Add Custom Ink Base</button>
@@ -888,7 +967,7 @@
     </div>
 </div>
 
-<!-- Full Viewport Glass Modal Overlay with Backdrop Blur -->
+<!-- Glass Modal Overlay: Color Spec Picker with Backdrop Blur -->
 <div id="modal-overlay" class="modal-backdrop" onclick="closeGlassPicker()">
     <div id="glass-picker" class="glass-picker-modal" onclick="event.stopPropagation()">
         <div class="picker-header">
@@ -953,7 +1032,76 @@
     </div>
 </div>
 
+<!-- Glass Modal Overlay: Brand Ink Library with Backdrop Blur -->
+<div id="library-modal-overlay" class="modal-backdrop" onclick="closeLibraryModal()">
+    <div class="glass-picker-modal glass-library-modal" onclick="event.stopPropagation()">
+        <div class="picker-header">
+            <span style="font-family:'Barlow Condensed', sans-serif; font-size:22px; font-weight:800; text-transform:uppercase; color:var(--text-main);">
+                Brand Ink Library
+            </span>
+            <button class="picker-close-btn" onclick="closeLibraryModal()">✕</button>
+        </div>
+
+        <input type="text" id="library-search" class="library-search-input" placeholder="🔍 Search brand, ink or pigment name..." oninput="filterLibraryItems(this.value)">
+
+        <div id="library-scroll-list" class="library-scroll-container">
+            <!-- Dynamically populated from library database -->
+        </div>
+    </div>
+</div>
+
 <script>
+    const brandLibraryData = [
+        {
+            brand: "Pidilite Industries (Texcron / Fevicryl Industrial)",
+            items: [
+                { name: "Pidilite Texcron Fine Red G", hex: "#DE2027" },
+                { name: "Pidilite Texcron Yellow 2G", hex: "#FFDD00" },
+                { name: "Pidilite Texcron Blue BGN", hex: "#0B3C8A" },
+                { name: "Pidilite Texcron Green G", hex: "#008040" },
+                { name: "Pidilite Texcron Black BR", hex: "#1F1F21" },
+                { name: "Pidilite Texcron Orange GR", hex: "#E65A1E" },
+                { name: "Pidilite Texcron Violet B", hex: "#6F2C82" },
+                { name: "Pidilite Texcron Brown 2R", hex: "#843B20" },
+                { name: "Pidilite Binder White / Khadi Base", hex: "#FFFFFF" }
+            ]
+        },
+        {
+            brand: "Aron Universal (NoraGlo / Industrial Dispersions)",
+            items: [
+                { name: "NoraGlo Scarlet Red AR", hex: "#E72C35" },
+                { name: "NoraGlo Golden Yellow", hex: "#FFE800" },
+                { name: "NoraGlo Royal Blue R", hex: "#005B94" },
+                { name: "NoraGlo Emerald Green", hex: "#00A859" },
+                { name: "Aron Jet Black Dispersion", hex: "#1A1A1A" },
+                { name: "NoraGlo Fluorescent Pink", hex: "#FF007F" },
+                { name: "NoraGlo Fluorescent Green", hex: "#39FF14" }
+            ]
+        },
+        {
+            brand: "CHT India (Bezaprint / Tubifast Sustainable System)",
+            items: [
+                { name: "CHT Bezaprint Red TT", hex: "#D81920" },
+                { name: "CHT Bezaprint Yellow RR", hex: "#FAD201" },
+                { name: "CHT Bezaprint Blue BT", hex: "#0E4C92" },
+                { name: "CHT Bezaprint Green B", hex: "#007A3D" },
+                { name: "CHT Bezaprint Black N", hex: "#101010" },
+                { name: "CHT Tubifast White Base", hex: "#FDFDFD" }
+            ]
+        },
+        {
+            brand: "Local Chemical Houses (Kadam / Darshan Tex-Chem)",
+            items: [
+                { name: "Kadam Concentrated Crimson", hex: "#C41E3A" },
+                { name: "Kadam Lemon Yellow", hex: "#F5C71A" },
+                { name: "Kadam Prussian Blue", hex: "#003153" },
+                { name: "Darshan Ready Jet Black", hex: "#222222" },
+                { name: "Darshan Standard Khadi White 555", hex: "#FFFFFF" },
+                { name: "Regional High-Viscosity Clear Binder", hex: "#808080" }
+            ]
+        }
+    ];
+
     let baseInks = [
         { id: 1, name: "Pidilite Red G", hex: "#DE2027" },
         { id: 2, name: "Pidilite Yellow 2G", hex: "#FFDD00" },
@@ -965,7 +1113,6 @@
     let nextId = 6;
     let puffRatio = 0;
 
-    // Color State for Glass Picker
     let currentHue = 3;
     let currentSat = 0.74;
     let currentVal = 0.74;
@@ -977,18 +1124,78 @@
         return { clientX: e.clientX, clientY: e.clientY };
     }
 
+    // Modal Control Functions
     function openGlassPicker() {
-        const overlay = document.getElementById("modal-overlay");
-        overlay.classList.add("active");
+        document.getElementById("modal-overlay").classList.add("active");
         document.body.style.overflow = "hidden";
     }
 
     function closeGlassPicker() {
-        const overlay = document.getElementById("modal-overlay");
-        overlay.classList.remove("active");
+        document.getElementById("modal-overlay").classList.remove("active");
         document.body.style.overflow = "";
     }
 
+    function openLibraryModal() {
+        document.getElementById("library-modal-overlay").classList.add("active");
+        document.body.style.overflow = "hidden";
+        renderBrandLibrary(brandLibraryData);
+    }
+
+    function closeLibraryModal() {
+        document.getElementById("library-modal-overlay").classList.remove("active");
+        document.body.style.overflow = "";
+    }
+
+    function renderBrandLibrary(data) {
+        const container = document.getElementById("library-scroll-list");
+        container.innerHTML = "";
+
+        data.forEach(group => {
+            if (group.items.length === 0) return;
+            const groupEl = document.createElement("div");
+            groupEl.className = "library-brand-group";
+            groupEl.innerHTML = `<h3>${group.brand}</h3>`;
+
+            group.items.forEach(item => {
+                const itemRow = document.createElement("div");
+                itemRow.className = "library-item-row";
+                itemRow.onclick = () => {
+                    addLibraryInk(`${item.hex}|${item.name}`);
+                    closeLibraryModal();
+                };
+                itemRow.innerHTML = `
+                    <div class="library-item-info">
+                        <div class="library-swatch-sm" style="background-color: ${item.hex};"></div>
+                        <span class="library-item-name">${item.name}</span>
+                    </div>
+                    <span class="library-item-hex">${item.hex}</span>
+                `;
+                groupEl.appendChild(itemRow);
+            });
+            container.appendChild(groupEl);
+        });
+    }
+
+    function filterLibraryItems(query) {
+        const q = query.toLowerCase().trim();
+        if (!q) {
+            renderBrandLibrary(brandLibraryData);
+            return;
+        }
+        const filtered = brandLibraryData.map(group => {
+            return {
+                brand: group.brand,
+                items: group.items.filter(i => 
+                    i.name.toLowerCase().includes(q) || 
+                    i.hex.toLowerCase().includes(q) ||
+                    group.brand.toLowerCase().includes(q)
+                )
+            };
+        });
+        renderBrandLibrary(filtered);
+    }
+
+    // Color Space Converters: RGB <-> HSV <-> LAB <-> HEX
     function hsvToRgb(h, s, v) {
         let r, g, b;
         let i = Math.floor(h * 6);
@@ -1355,6 +1562,7 @@
         let bestDistance = Infinity;
         let bestRgb = { r: 255, g: 255, b: 255 };
 
+        // 1. Single Base Check
         for (let i = 0; i < baseInks.length; i++) {
             let weights = baseInks.map((_, idx) => (idx === i ? 1 : 0));
             let mixed = hexToRgb(baseInks[i].hex);
@@ -1366,6 +1574,7 @@
             }
         }
 
+        // 2. Pairwise Blends
         if (bestDistance > 0.5) {
             for (let i = 0; i < baseInks.length; i++) {
                 for (let j = i + 1; j < baseInks.length; j++) {
@@ -1388,6 +1597,7 @@
             }
         }
 
+        // 3. 3-Ink Blends
         if (bestDistance > 1.5) {
             for (let i = 0; i < baseInks.length; i++) {
                 for (let j = i + 1; j < baseInks.length; j++) {
