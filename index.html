@@ -13,15 +13,22 @@
 
     <style>
         :root {
-            --bg-page: #F1F1F1;
-            --bg-card: #E6E6E6;
-            --bg-input: #FFFFFF;
+            --bg-page: #EFEFEF;
             --text-main: #0E0E0E;
             --sec-1: #01BAEF;
             --sec-2: #00799C;
-            --outline: #C1BFBF;
+            --outline: rgba(255, 255, 255, 0.7);
+            --border-subtle: rgba(0, 0, 0, 0.08);
             --badge-radius: 40px;
-            --btn-radius: 8px;
+            --btn-radius: 10px;
+            
+            /* Unified Frosted Glass System Tokens */
+            --glass-bg: rgba(235, 235, 235, 0.62);
+            --glass-card-bg: rgba(255, 255, 255, 0.42);
+            --glass-inner-bg: rgba(255, 255, 255, 0.55);
+            --glass-blur: 24px;
+            --glass-border: 1px solid rgba(255, 255, 255, 0.75);
+            --glass-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
         }
 
         * {
@@ -78,11 +85,11 @@
             font-weight: 700;
             color: var(--text-main);
             margin-bottom: 15px;
-            border-bottom: 1px solid var(--outline);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
             padding-bottom: 8px;
         }
 
-        /* Buttons & Toggles */
+        /* Glassmorphism Buttons & Pill Toggles */
         .btn-primary {
             background-color: var(--sec-1);
             color: #FFFFFF;
@@ -93,27 +100,35 @@
             font-weight: 600;
             font-size: 14px;
             cursor: pointer;
-            transition: opacity 0.15s ease;
+            transition: opacity 0.15s ease, transform 0.1s ease;
         }
 
         .btn-primary:hover {
-            opacity: 0.9;
+            opacity: 0.92;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
         }
 
         .btn-secondary {
-            background-color: rgba(0, 0, 0, 0.06);
+            background: var(--glass-inner-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             color: #000000;
-            border: 1px solid var(--sec-2);
+            border: var(--glass-border);
             border-radius: var(--btn-radius);
             padding: 8px 14px;
             font-family: 'Inter', sans-serif;
             font-weight: 500;
             font-size: 13px;
             cursor: pointer;
+            transition: background 0.15s ease, border-color 0.15s ease;
         }
 
         .btn-secondary:hover {
-            background-color: rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.75);
+            border-color: var(--sec-2);
         }
 
         .pill-toggle-group {
@@ -125,23 +140,28 @@
         }
 
         .pill-btn {
-            border: 1px solid var(--outline);
-            background: var(--bg-card);
+            border: var(--glass-border);
+            background: var(--glass-card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
             color: var(--text-main);
             padding: 10px 24px;
             border-radius: var(--badge-radius);
             font-weight: 600;
             font-size: 14px;
             cursor: pointer;
+            transition: all 0.2s ease;
         }
 
         .pill-btn.active {
             background: var(--sec-1);
             color: #FFFFFF;
             border-color: var(--sec-2);
+            box-shadow: 0 6px 16px rgba(1, 186, 239, 0.35);
         }
 
-        /* Layout Panels */
+        /* Glassmorphism Structural Panels */
         .sections-grid {
             display: grid;
             grid-template-columns: 1.1fr 0.9fr;
@@ -157,21 +177,26 @@
             }
         }
 
-        .panel {
-            background-color: var(--bg-card);
-            border: 1px solid var(--outline);
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border: var(--glass-border);
+            box-shadow: var(--glass-shadow);
             padding: 24px;
             border-radius: var(--btn-radius);
         }
 
-        /* Input Controls */
+        /* Input Controls & Inner Glass Elements */
         .color-row {
             display: flex;
             align-items: center;
             gap: 8px;
             margin-bottom: 10px;
-            background: var(--bg-page);
-            border: 1px solid var(--outline);
+            background: var(--glass-inner-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: var(--glass-border);
             padding: 8px;
             border-radius: var(--btn-radius);
         }
@@ -179,7 +204,7 @@
         .color-picker-native {
             width: 40px;
             height: 36px;
-            border: 1px solid var(--outline);
+            border: var(--glass-border);
             border-radius: 4px;
             cursor: pointer;
             background: none;
@@ -187,11 +212,13 @@
         }
 
         .text-input, .select-input {
-            background: var(--bg-input);
-            border: 1px solid var(--outline);
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
             color: var(--text-main);
             padding: 8px 12px;
-            border-radius: 4px;
+            border-radius: 6px;
             font-family: 'Inter', monospace;
             font-size: 13px;
         }
@@ -204,15 +231,217 @@
             font-weight: 500;
         }
 
-        .target-box {
+        /* Target Spec Interactive Glass Box */
+        .target-box-interactive {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 12px;
-            padding: 16px;
-            background: var(--bg-page);
-            border: 1px solid var(--outline);
+            justify-content: center;
+            gap: 10px;
+            min-height: 145px;
+            background-color: #BD332D;
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
             border-radius: var(--btn-radius);
+            cursor: pointer;
+            position: relative;
+            padding: 20px;
+            transition: background-color 0.15s ease;
+        }
+
+        .target-box-interactive .text-input {
+            cursor: text;
+            z-index: 2;
+            background: rgba(245, 245, 245, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+            color: #000000;
+            border-radius: 6px;
+            padding: 10px 16px;
+        }
+
+        /* Full Viewport Modal Overlay with Backdrop Blur */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .modal-backdrop.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        /* Size Chart Exact Match Glass Modal */
+        .glass-picker-modal {
+            width: 100%;
+            max-width: 360px;
+            background: rgba(230, 230, 230, 0.78);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+            border-radius: 14px;
+            padding: 20px;
+            transform: scale(0.95);
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .modal-backdrop.active .glass-picker-modal {
+            transform: scale(1);
+        }
+
+        .picker-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .picker-close-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-main);
+            cursor: pointer;
+            padding: 2px 6px;
+            line-height: 1;
+        }
+
+        .mode-dropdown {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            border-radius: 6px;
+            padding: 5px 10px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            text-transform: uppercase;
+            color: var(--text-main);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .picker-sat-box {
+            position: relative;
+            width: 100%;
+            height: 180px;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: crosshair;
+            margin-bottom: 14px;
+            border: 1px solid rgba(0,0,0,0.15);
+        }
+
+        .picker-sat-layer-white {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, #fff, rgba(255,255,255,0));
+        }
+
+        .picker-sat-layer-black {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, #000, rgba(0,0,0,0));
+        }
+
+        .picker-sat-cursor {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 0 5px rgba(0,0,0,0.7);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .picker-controls-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .picker-swatch {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+            flex-shrink: 0;
+        }
+
+        .hue-slider-track {
+            flex-grow: 1;
+            height: 16px;
+            border-radius: var(--badge-radius);
+            background: linear-gradient(to right, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);
+            position: relative;
+            cursor: pointer;
+            border: 1px solid rgba(0,0,0,0.15);
+        }
+
+        .hue-slider-thumb {
+            position: absolute;
+            top: 50%;
+            width: 18px;
+            height: 18px;
+            background: #FFFFFF;
+            border: 2px solid var(--sec-2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.35);
+            pointer-events: none;
+        }
+
+        /* Color Formats Value Grid */
+        .color-values-view {
+            display: grid;
+            gap: 8px;
+        }
+
+        .color-val-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .color-val-field {
+            text-align: center;
+        }
+
+        .color-val-field input {
+            width: 100%;
+            text-align: center;
+            padding: 8px 4px;
+            font-size: 14px;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            border-radius: 6px;
+            font-family: 'Inter', monospace;
+            color: var(--text-main);
+        }
+
+        .color-val-field span {
+            font-size: 11px;
+            font-weight: 700;
+            color: #222;
+            margin-top: 4px;
+            display: block;
         }
 
         .preview-circle {
@@ -222,13 +451,16 @@
             border: 2px solid var(--text-main);
         }
 
-        /* Control Blocks */
+        /* Glass Control Blocks */
         .control-block {
             margin-top: 15px;
-            background: var(--bg-page);
+            background: var(--glass-inner-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             padding: 14px 16px;
             border-radius: var(--btn-radius);
-            border: 1px solid var(--outline);
+            border: var(--glass-border);
+            transition: border-color 0.2s ease;
         }
 
         .control-block-header {
@@ -242,14 +474,6 @@
         }
 
         /* Results & Accuracy */
-        .results-panel {
-            margin-top: 24px;
-            background: var(--bg-card);
-            border: 1px solid var(--outline);
-            padding: 24px;
-            border-radius: var(--btn-radius);
-        }
-
         .accuracy-badge {
             display: inline-block;
             background: var(--sec-1);
@@ -263,8 +487,8 @@
         }
 
         .match-bar-track {
-            background: var(--bg-page);
-            border: 1px solid var(--outline);
+            background: var(--glass-inner-bg);
+            border: var(--glass-border);
             height: 14px;
             border-radius: var(--badge-radius);
             overflow: hidden;
@@ -289,8 +513,10 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: var(--bg-page);
-            border: 1px solid var(--outline);
+            background: var(--glass-inner-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: var(--glass-border);
             border-left-width: 8px;
             padding: 12px 16px;
             border-radius: var(--btn-radius);
@@ -304,7 +530,75 @@
 
         .puff-item {
             border-left-color: #00799C !important;
-            background: #FAFAFA;
+            background: rgba(255, 255, 255, 0.75);
+        }
+
+        .action-button-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .action-button-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Saved Formulations Archive Cards */
+        .saved-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 14px;
+            margin-top: 15px;
+        }
+
+        .saved-card {
+            background: var(--glass-inner-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: var(--glass-border);
+            border-radius: var(--btn-radius);
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+        }
+
+        .saved-card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .saved-swatch {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            border: 1px solid rgba(0,0,0,0.15);
+            flex-shrink: 0;
+        }
+
+        .saved-card-title {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            text-transform: uppercase;
+            line-height: 1.1;
+            color: var(--text-main);
+        }
+
+        .saved-card-meta {
+            font-size: 11px;
+            color: #666;
+        }
+
+        .saved-card-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 4px;
         }
     </style>
 </head>
@@ -315,12 +609,11 @@
   if (password !== "0629") {
     alert("Incorrect password. Access denied.");
     document.body.innerHTML = "<h1>Unauthorized Access</h1>";
-    window.location.href = "about:blank"; // Redirects away
+    window.location.href = "about:blank";
   }
 </script>
 
-
-<div class="container">
+<div class="container" id="app-container">
     <header class="brand-header">
         <img src="https://cdn.shopify.com/s/files/1/0753/3681/0771/files/Text_Logo_normal_45a2875e-4284-4501-b001-34266a58f0d0.png?v=1773655572" alt="Valour Clothing Co." class="brand-logo">
         <h1>Valour Ink Formulator</h1>
@@ -334,8 +627,8 @@
     </div>
 
     <div class="sections-grid">
-        <!-- Available Base Inks -->
-        <div class="panel">
+        <!-- Active Ink Inventory Glass Panel -->
+        <div class="glass-panel">
             <h2>Active Ink Inventory</h2>
             
             <label style="font-size:12px; font-weight:600; text-transform:uppercase; margin-bottom:4px; display:block;">Quick-Add From Indian & Global Brand Libraries</label>
@@ -387,17 +680,13 @@
             <button class="btn-secondary" style="width: 100%; margin-top: 10px;" onclick="addNewBaseRow()">+ Add Custom Ink Base</button>
         </div>
 
-        <!-- Target Destination & Batch Parameters -->
-        <div class="panel">
+        <!-- Target Destination & Batch Parameters Glass Panel -->
+        <div class="glass-panel">
             <h2>Target & Mixing Parameters</h2>
-            <div class="target-box">
-                <input type="color" id="target-picker" class="color-picker-native" style="width: 100px; height: 50px;" value="#BD332D" oninput="updateTargetFromPicker(this.value)">
-                <input type="text" id="target-hex" class="text-input" style="text-align: center; font-size: 15px; font-weight: 700; width: 120px;" value="#BD332D" oninput="updateTargetFromText(this.value)">
-                
-                <div style="text-align: center; margin-top: 5px;">
-                    <span style="font-size: 12px; font-weight: 600; text-transform: uppercase;">Color Target</span>
-                    <div id="target-preview" class="preview-circle" style="background-color: #BD332D; margin-top: 5px;"></div>
-                </div>
+
+            <!-- Interactive Color Target Box -->
+            <div id="target-box" class="target-box-interactive" onclick="openGlassPicker()">
+                <input type="text" id="target-hex" class="text-input" style="text-align: center; font-size: 15px; font-weight: 700; width: 120px;" value="#BD332D" onclick="event.stopPropagation()" oninput="updateTargetFromText(this.value)">
             </div>
 
             <!-- Batch Weight Settings -->
@@ -418,9 +707,9 @@
             <div class="control-block" id="puff-control-box">
                 <div class="control-block-header">
                     <span>Clear Puff Base Ratio</span>
-                    <span id="puff-ratio-label" style="font-weight:700; color:var(--sec-2);">20% (Standard Puff)</span>
+                    <span id="puff-ratio-label" style="font-weight:700; color:var(--sec-2);">0% (Flat)</span>
                 </div>
-                <input type="range" id="puff-ratio" min="0" max="40" step="1" value="20" style="width:100%; accent-color: var(--sec-1); cursor:pointer;" oninput="updatePuffRatio(this.value)">
+                <input type="range" id="puff-ratio" min="0" max="40" step="1" value="0" style="width:100%; accent-color: var(--sec-1); cursor:pointer;" oninput="updatePuffRatio(this.value)">
                 <div style="display:flex; justify-content:space-between; font-size:11px; color:#666; margin-top:4px;">
                     <span>0% (Flat)</span>
                     <span>15-20% (Subtle 3D)</span>
@@ -430,8 +719,8 @@
         </div>
     </div>
 
-    <!-- Production Recipe Results -->
-    <div class="results-panel">
+    <!-- Production Recipe Results Glass Panel -->
+    <div class="glass-panel" style="margin-top: 24px;">
         <div style="display: flex; align-items: center; justify-content: space-between;">
             <h2>Production Mixing Sheet</h2>
             <div>
@@ -454,7 +743,84 @@
             </div>
         </div>
 
-        <button class="btn-primary" style="width: 100%; padding: 14px; font-size: 15px;" onclick="copyRecipeToClipboard()">📋 Copy Production Mixing Sheet</button>
+        <div class="action-button-grid">
+            <button class="btn-primary" style="padding: 14px; font-size: 15px;" onclick="copyRecipeToClipboard()">📋 Copy Mixing Sheet</button>
+            <button class="btn-secondary" style="padding: 14px; font-size: 15px; font-weight:700;" onclick="saveCurrentFormulation()">💾 Save to Recipe Archive</button>
+        </div>
+    </div>
+
+    <!-- Saved Formulations Archive Glass Panel -->
+    <div class="glass-panel" style="margin-top: 24px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h2>Saved Formulations Archive</h2>
+            <button class="btn-secondary" style="padding:4px 10px; font-size:12px;" onclick="clearAllSavedFormulations()">Clear Archive</button>
+        </div>
+        <div id="saved-archive-grid" class="saved-grid"></div>
+    </div>
+</div>
+
+<!-- Full Viewport Glass Modal Overlay with Backdrop Blur -->
+<div id="modal-overlay" class="modal-backdrop" onclick="closeGlassPicker()">
+    <div id="glass-picker" class="glass-picker-modal" onclick="event.stopPropagation()">
+        <div class="picker-header">
+            <select id="color-mode-select" class="mode-dropdown" onchange="switchColorMode(this.value)">
+                <option value="rgb" selected>sRGB</option>
+                <option value="lab">CIE-Lab</option>
+                <option value="hex">HEX</option>
+            </select>
+            <button class="picker-close-btn" onclick="closeGlassPicker()">✕</button>
+        </div>
+
+        <div id="picker-sat" class="picker-sat-box" onmousedown="startSatDrag(event)">
+            <div class="picker-sat-layer-white"></div>
+            <div class="picker-sat-layer-black"></div>
+            <div id="picker-sat-cursor" class="picker-sat-cursor"></div>
+        </div>
+
+        <div class="picker-controls-row">
+            <div id="picker-swatch" class="picker-swatch"></div>
+            <div id="hue-track" class="hue-slider-track" onmousedown="startHueDrag(event)">
+                <div id="hue-thumb" class="hue-slider-thumb"></div>
+            </div>
+        </div>
+
+        <!-- Dynamic Value Inputs -->
+        <div id="format-rgb" class="color-values-view color-val-row">
+            <div class="color-val-field">
+                <input type="number" id="val-r" min="0" max="255" oninput="handleRgbInput()">
+                <span>R</span>
+            </div>
+            <div class="color-val-field">
+                <input type="number" id="val-g" min="0" max="255" oninput="handleRgbInput()">
+                <span>G</span>
+            </div>
+            <div class="color-val-field">
+                <input type="number" id="val-b" min="0" max="255" oninput="handleRgbInput()">
+                <span>B</span>
+            </div>
+        </div>
+
+        <div id="format-lab" class="color-values-view color-val-row" style="display: none;">
+            <div class="color-val-field">
+                <input type="number" id="val-lab-l" min="0" max="100" step="0.1" oninput="handleLabInput()">
+                <span>L*</span>
+            </div>
+            <div class="color-val-field">
+                <input type="number" id="val-lab-a" min="-128" max="127" step="0.1" oninput="handleLabInput()">
+                <span>a*</span>
+            </div>
+            <div class="color-val-field">
+                <input type="number" id="val-lab-b" min="-128" max="127" step="0.1" oninput="handleLabInput()">
+                <span>b*</span>
+            </div>
+        </div>
+
+        <div id="format-hex" class="color-values-view" style="display: none;">
+            <div class="color-val-field">
+                <input type="text" id="val-hex-input" style="width: 100%; text-transform: uppercase;" oninput="handleHexDirectInput(this.value)">
+                <span>Hex Color Code</span>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -468,7 +834,216 @@
     ];
     let currentMode = 'clear';
     let nextId = 6;
-    let puffRatio = 20;
+    let puffRatio = 0;
+
+    // Color State for Custom Glass Picker
+    let currentHue = 3;
+    let currentSat = 0.74;
+    let currentVal = 0.74;
+
+    // Full Screen Modal Control
+    function openGlassPicker() {
+        const overlay = document.getElementById("modal-overlay");
+        overlay.classList.add("active");
+    }
+
+    function closeGlassPicker() {
+        const overlay = document.getElementById("modal-overlay");
+        overlay.classList.remove("active");
+    }
+
+    // Color Space Converters: RGB <-> HSV <-> LAB <-> HEX
+    function hsvToRgb(h, s, v) {
+        let r, g, b;
+        let i = Math.floor(h * 6);
+        let f = h * 6 - i;
+        let p = v * (1 - s);
+        let q = v * (1 - f * s);
+        let t = v * (1 - (1 - f) * s);
+        switch (i % 6) {
+            case 0: r = v; g = t; b = p; break;
+            case 1: r = q; g = v; b = p; break;
+            case 2: r = p; g = v; b = t; break;
+            case 3: r = p; g = q; b = v; break;
+            case 4: r = t; g = p; b = v; break;
+            case 5: r = v; g = p; b = q; break;
+        }
+        return { r: Math.round(r * 255), g: Math.round(g * 255), b: Math.round(b * 255) };
+    }
+
+    function rgbToHsv(r, g, b) {
+        r /= 255; g /= 255; b /= 255;
+        let max = Math.max(r, g, b), min = Math.min(r, g, b);
+        let h, s, v = max;
+        let d = max - min;
+        s = max === 0 ? 0 : d / max;
+        if (max === min) {
+            h = 0;
+        } else {
+            switch (max) {
+                case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+                case g: h = (b - r) / d + 2; break;
+                case b: h = (r - g) / d + 4; break;
+            }
+            h /= 6;
+        }
+        return { h, s, v };
+    }
+
+    function rgbToLab(r, g, b) {
+        let rL = r / 255, gL = g / 255, bL = b / 255;
+        rL = rL > 0.04045 ? Math.pow((rL + 0.055) / 1.055, 2.4) : rL / 12.92;
+        gL = gL > 0.04045 ? Math.pow((gL + 0.055) / 1.055, 2.4) : gL / 12.92;
+        bL = bL > 0.04045 ? Math.pow((bL + 0.055) / 1.055, 2.4) : bL / 12.92;
+
+        let x = (rL * 0.4124 + gL * 0.3576 + bL * 0.1805) / 0.95047;
+        let y = (rL * 0.2126 + gL * 0.7152 + bL * 0.0722) / 1.00000;
+        let z = (rL * 0.0193 + gL * 0.1192 + bL * 0.9505) / 1.08883;
+
+        x = x > 0.008856 ? Math.pow(x, 1/3) : (7.787 * x) + (16 / 116);
+        y = y > 0.008856 ? Math.pow(y, 1/3) : (7.787 * y) + (16 / 116);
+        z = z > 0.008856 ? Math.pow(z, 1/3) : (7.787 * z) + (16 / 116);
+
+        return {
+            L: ((116 * y) - 16).toFixed(1),
+            a: (500 * (x - y)).toFixed(1),
+            b: (200 * (y - z)).toFixed(1)
+        };
+    }
+
+    function labToRgb(L, a, b) {
+        let y = (L + 16) / 116;
+        let x = a / 500 + y;
+        let z = y - b / 200;
+
+        let x3 = Math.pow(x, 3), y3 = Math.pow(y, 3), z3 = Math.pow(z, 3);
+        x = (x3 > 0.008856 ? x3 : (x - 16 / 116) / 7.787) * 0.95047;
+        y = (y3 > 0.008856 ? y3 : (y - 16 / 116) / 7.787) * 1.00000;
+        z = (z3 > 0.008856 ? z3 : (z - 16 / 116) / 7.787) * 1.08883;
+
+        let r = x * 3.2406 + y * -1.5372 + z * -0.4986;
+        let g = x * -0.9689 + y * 1.8758 + z * 0.0415;
+        let bl = x * 0.0557 + y * -0.2040 + z * 1.0570;
+
+        r = r > 0.0031308 ? 1.055 * Math.pow(r, 1 / 2.4) - 0.055 : 12.92 * r;
+        g = g > 0.0031308 ? 1.055 * Math.pow(g, 1 / 2.4) - 0.055 : 12.92 * g;
+        bl = bl > 0.0031308 ? 1.055 * Math.pow(bl, 1 / 2.4) - 0.055 : 12.92 * bl;
+
+        return {
+            r: Math.round(Math.max(0, Math.min(255, r * 255))),
+            g: Math.round(Math.max(0, Math.min(255, g * 255))),
+            b: Math.round(Math.max(0, Math.min(255, bl * 255)))
+        };
+    }
+
+    function switchColorMode(mode) {
+        document.getElementById("format-rgb").style.display = mode === 'rgb' ? 'grid' : 'none';
+        document.getElementById("format-lab").style.display = mode === 'lab' ? 'grid' : 'none';
+        document.getElementById("format-hex").style.display = mode === 'hex' ? 'grid' : 'none';
+    }
+
+    function syncGlassPickerUI() {
+        const pureHueRgb = hsvToRgb(currentHue, 1, 1);
+        document.getElementById("picker-sat").style.backgroundColor = `rgb(${pureHueRgb.r}, ${pureHueRgb.g}, ${pureHueRgb.b})`;
+
+        const cursor = document.getElementById("picker-sat-cursor");
+        cursor.style.left = `${currentSat * 100}%`;
+        cursor.style.top = `${(1 - currentVal) * 100}%`;
+
+        const thumb = document.getElementById("hue-thumb");
+        thumb.style.left = `${currentHue * 100}%`;
+
+        const currentRgb = hsvToRgb(currentHue, currentSat, currentVal);
+        const hex = rgbToHex(currentRgb.r, currentRgb.g, currentRgb.b);
+        const lab = rgbToLab(currentRgb.r, currentRgb.g, currentRgb.b);
+
+        document.getElementById("picker-swatch").style.backgroundColor = hex;
+        document.getElementById("target-box").style.backgroundColor = hex;
+        document.getElementById("target-hex").value = hex;
+
+        // Sync format inputs
+        document.getElementById("val-r").value = currentRgb.r;
+        document.getElementById("val-g").value = currentRgb.g;
+        document.getElementById("val-b").value = currentRgb.b;
+
+        document.getElementById("val-lab-l").value = lab.L;
+        document.getElementById("val-lab-a").value = lab.a;
+        document.getElementById("val-lab-b").value = lab.b;
+
+        document.getElementById("val-hex-input").value = hex;
+
+        calculateOptimalRecipe();
+    }
+
+    function startSatDrag(e) {
+        const satBox = document.getElementById("picker-sat");
+        function onMove(ev) {
+            const rect = satBox.getBoundingClientRect();
+            let x = Math.max(0, Math.min(rect.width, ev.clientX - rect.left));
+            let y = Math.max(0, Math.min(rect.height, ev.clientY - rect.top));
+            currentSat = x / rect.width;
+            currentVal = 1 - (y / rect.height);
+            syncGlassPickerUI();
+        }
+        onMove(e);
+        function onUp() {
+            window.removeEventListener('mousemove', onMove);
+            window.removeEventListener('mouseup', onUp);
+        }
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onUp);
+    }
+
+    function startHueDrag(e) {
+        const track = document.getElementById("hue-track");
+        function onMove(ev) {
+            const rect = track.getBoundingClientRect();
+            let x = Math.max(0, Math.min(rect.width, ev.clientX - rect.left));
+            currentHue = x / rect.width;
+            syncGlassPickerUI();
+        }
+        onMove(e);
+        function onUp() {
+            window.removeEventListener('mousemove', onMove);
+            window.removeEventListener('mouseup', onUp);
+        }
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onUp);
+    }
+
+    function handleRgbInput() {
+        const r = Math.max(0, Math.min(255, parseInt(document.getElementById("val-r").value) || 0));
+        const g = Math.max(0, Math.min(255, parseInt(document.getElementById("val-g").value) || 0));
+        const b = Math.max(0, Math.min(255, parseInt(document.getElementById("val-b").value) || 0));
+        const hsv = rgbToHsv(r, g, b);
+        currentHue = hsv.h;
+        currentSat = hsv.s;
+        currentVal = hsv.v;
+        syncGlassPickerUI();
+    }
+
+    function handleLabInput() {
+        const L = parseFloat(document.getElementById("val-lab-l").value) || 0;
+        const a = parseFloat(document.getElementById("val-lab-a").value) || 0;
+        const b = parseFloat(document.getElementById("val-lab-b").value) || 0;
+        const rgb = labToRgb(L, a, b);
+        const hsv = rgbToHsv(rgb.r, rgb.g, rgb.b);
+        currentHue = hsv.h;
+        currentSat = hsv.s;
+        currentVal = hsv.v;
+        syncGlassPickerUI();
+    }
+
+    function handleHexDirectInput(val) {
+        if (val.length === 7 && val.startsWith("#")) {
+            const rgb = hexToRgb(val);
+            const hsv = rgbToHsv(rgb.r, rgb.g, rgb.b);
+            currentHue = hsv.h;
+            currentSat = hsv.s;
+            currentVal = hsv.v;
+            syncGlassPickerUI();
+        }
+    }
 
     function hexToRgb(hex) {
         let c = hex.replace(/^#/, '');
@@ -537,7 +1112,7 @@
                 <input type="color" class="color-picker-native" value="${ink.hex}" oninput="updateBaseHex(${ink.id}, this.value)">
                 <input type="text" class="text-input" style="flex-grow:1; font-weight:600;" value="${ink.hex}" oninput="updateBaseHex(${ink.id}, this.value)">
                 <span style="font-size:11px; color:#555; max-width:120px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${ink.name || ''}</span>
-                <button class="btn-secondary" style="padding: 6px 10px; border-color: var(--outline);" onclick="removeBaseRow(${ink.id})">✕</button>
+                <button class="btn-secondary" style="padding: 6px 10px;" onclick="removeBaseRow(${ink.id})">✕</button>
             `;
             listContainer.appendChild(row);
         });
@@ -570,23 +1145,21 @@
         }
     }
 
-    function updateTargetFromPicker(val) {
-        document.getElementById("target-hex").value = val.toUpperCase();
-        document.getElementById("target-preview").style.backgroundColor = val;
-        calculateOptimalRecipe();
-    }
-
     function updateTargetFromText(val) {
         if (val.length === 7 && val.startsWith("#")) {
-            document.getElementById("target-picker").value = val;
-            document.getElementById("target-preview").style.backgroundColor = val;
-            calculateOptimalRecipe();
+            const rgb = hexToRgb(val);
+            const hsv = rgbToHsv(rgb.r, rgb.g, rgb.b);
+            currentHue = hsv.h;
+            currentSat = hsv.s;
+            currentVal = hsv.v;
+            syncGlassPickerUI();
         }
     }
 
     function updatePuffRatio(val) {
         puffRatio = parseInt(val, 10);
-        document.getElementById("puff-ratio-label").innerText = `${puffRatio}% (${puffRatio === 0 ? 'No Puff' : puffRatio <= 20 ? 'Standard 3D' : 'Heavy Foam'})`;
+        document.getElementById("puff-ratio").value = puffRatio;
+        document.getElementById("puff-ratio-label").innerText = `${puffRatio}% (${puffRatio === 0 ? 'Flat' : puffRatio <= 20 ? 'Standard 3D' : 'Heavy Foam'})`;
         calculateOptimalRecipe();
     }
 
@@ -596,17 +1169,13 @@
         document.getElementById("mode-khadi").classList.toggle("active", mode === 'khadi');
         document.getElementById("mode-puff").classList.toggle("active", mode === 'puff');
 
-        // Automatically configure puff ratio slider visibility/emphasis
         const puffBox = document.getElementById("puff-control-box");
         if (mode === 'puff') {
             puffBox.style.borderColor = "var(--sec-1)";
-            if (puffRatio === 0) {
-                puffRatio = 20;
-                document.getElementById("puff-ratio").value = 20;
-                updatePuffRatio(20);
-            }
+            updatePuffRatio(20);
         } else {
-            puffBox.style.borderColor = "var(--outline)";
+            puffBox.style.borderColor = "rgba(255, 255, 255, 0.75)";
+            updatePuffRatio(0);
         }
 
         calculateOptimalRecipe();
@@ -700,7 +1269,7 @@
         const unit = document.getElementById("batch-unit").value;
         const totalGrams = unit === 'kg' ? batchVal * 1000 : batchVal;
 
-        const effectivePuffPercent = (currentMode === 'puff' || puffRatio > 0) ? puffRatio : 0;
+        const effectivePuffPercent = puffRatio;
         const pigmentMixFraction = (100 - effectivePuffPercent) / 100;
 
         const recipeOutput = document.getElementById("recipe-output");
@@ -777,7 +1346,134 @@
         navigator.clipboard.writeText(txt).then(() => alert("Production mixing recipe copied to clipboard!"));
     }
 
-    window.onload = renderBases;
+    // Saved Formulations Archive (LocalStorage)
+    function getSavedArchive() {
+        try {
+            return JSON.parse(localStorage.getItem("valour_ink_archive")) || [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function saveCurrentFormulation() {
+        const targetHex = document.getElementById("target-hex").value;
+        const defaultName = `Valour Color ${targetHex}`;
+        const name = prompt("Enter a name for this formulation:", defaultName) || defaultName;
+        
+        const items = [];
+        document.querySelectorAll("#recipe-output li").forEach(li => {
+            items.push(li.innerText.replace(/\n/g, ' '));
+        });
+
+        const newEntry = {
+            id: Date.now(),
+            name: name,
+            hex: targetHex,
+            mode: currentMode,
+            puffRatio: puffRatio,
+            accuracy: document.getElementById("match-score").innerText,
+            batchWeight: document.getElementById("batch-weight").value,
+            batchUnit: document.getElementById("batch-unit").value,
+            recipe: items,
+            date: new Date().toLocaleDateString()
+        };
+
+        const archive = getSavedArchive();
+        archive.unshift(newEntry);
+        localStorage.setItem("valour_ink_archive", JSON.stringify(archive));
+        renderSavedArchive();
+        alert("Formulation successfully saved to Archive!");
+    }
+
+    function renderSavedArchive() {
+        const container = document.getElementById("saved-archive-grid");
+        const archive = getSavedArchive();
+        container.innerHTML = "";
+
+        if (archive.length === 0) {
+            container.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding:20px; color:#666;">No saved mixing sheets in archive yet. Click "Save to Recipe Archive" to save your formulations.</div>`;
+            return;
+        }
+
+        archive.forEach(item => {
+            const card = document.createElement("div");
+            card.className = "saved-card";
+            card.innerHTML = `
+                <div class="saved-card-header">
+                    <div class="saved-swatch" style="background-color: ${item.hex};"></div>
+                    <div>
+                        <div class="saved-card-title">${item.name}</div>
+                        <div class="saved-card-meta">${item.hex} • ${item.mode.toUpperCase()} • ${item.accuracy} match • ${item.date}</div>
+                    </div>
+                </div>
+                <div style="font-size:12px; font-family:monospace; line-height:1.4; color:#333;">
+                    ${item.recipe.map(r => `<div>• ${r}</div>`).join('')}
+                </div>
+                <div class="saved-card-actions">
+                    <button class="btn-primary" style="padding:6px 12px; font-size:12px; flex-grow:1;" onclick="loadSavedFormulation(${item.id})">Load</button>
+                    <button class="btn-secondary" style="padding:6px 10px; font-size:12px;" onclick="copySavedRecipe(${item.id})">Copy</button>
+                    <button class="btn-secondary" style="padding:6px 8px; font-size:12px; color:#c00;" onclick="deleteSavedFormulation(${item.id})">✕</button>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    function loadSavedFormulation(id) {
+        const archive = getSavedArchive();
+        const item = archive.find(i => i.id === id);
+        if (!item) return;
+
+        setMode(item.mode);
+        updatePuffRatio(item.puffRatio);
+        document.getElementById("batch-weight").value = item.batchWeight;
+        document.getElementById("batch-unit").value = item.batchUnit;
+        updateTargetFromText(item.hex);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function copySavedRecipe(id) {
+        const archive = getSavedArchive();
+        const item = archive.find(i => i.id === id);
+        if (!item) return;
+
+        let txt = `VALOUR INK FORMULATION: ${item.name.toUpperCase()}\n`;
+        txt += `System Mode: ${item.mode.toUpperCase()}\n`;
+        txt += `Target Spec: ${item.hex}\n`;
+        txt += `Batch Total: ${item.batchWeight} ${item.batchUnit}\n`;
+        txt += `Puff Ratio: ${item.puffRatio}%\n`;
+        txt += `Match Rating: ${item.accuracy}\n`;
+        txt += `---------------------------------------\n`;
+        item.recipe.forEach(r => txt += `${r}\n`);
+
+        navigator.clipboard.writeText(txt).then(() => alert("Saved formulation copied to clipboard!"));
+    }
+
+    function deleteSavedFormulation(id) {
+        if (!confirm("Are you sure you want to delete this formulation sheet?")) return;
+        let archive = getSavedArchive();
+        archive = archive.filter(i => i.id !== id);
+        localStorage.setItem("valour_ink_archive", JSON.stringify(archive));
+        renderSavedArchive();
+    }
+
+    function clearAllSavedFormulations() {
+        if (!confirm("Clear all saved mixing sheets from your archive?")) return;
+        localStorage.removeItem("valour_ink_archive");
+        renderSavedArchive();
+    }
+
+    window.onload = () => {
+        updatePuffRatio(0);
+        renderBases();
+        const initialRgb = hexToRgb("#BD332D");
+        const initialHsv = rgbToHsv(initialRgb.r, initialRgb.g, initialRgb.b);
+        currentHue = initialHsv.h;
+        currentSat = initialHsv.s;
+        currentVal = initialHsv.v;
+        syncGlassPickerUI();
+        renderSavedArchive();
+    };
 </script>
 </body>
 </html>
