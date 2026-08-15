@@ -35,28 +35,36 @@
             --glass-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
         }
 
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
             -webkit-tap-highlight-color: transparent;
         }
 
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden; /* Prevents mobile right-side clipping */
+            background-color: var(--bg-page);
+        }
+
         body {
             font-family: 'Inter', sans-serif;
             font-size: 14px;
             line-height: normal;
-            background-color: var(--bg-page);
             color: var(--text-main);
             padding: 40px 20px;
             -webkit-font-smoothing: antialiased;
             min-height: 100vh;
+            display: flex;
+            justify-content: center;
         }
 
         .container {
             max-width: 1050px;
-            margin: 0 auto;
             width: 100%;
+            margin: 0 auto;
         }
 
         /* Header & Logo */
@@ -66,6 +74,7 @@
             align-items: center;
             margin-bottom: 30px;
             text-align: center;
+            width: 100%;
         }
 
         .brand-logo {
@@ -82,6 +91,7 @@
             letter-spacing: normal;
             font-weight: 800;
             color: var(--text-main);
+            text-align: center;
         }
 
         h2 {
@@ -112,6 +122,7 @@
             align-items: center;
             justify-content: center;
             min-height: 44px;
+            width: auto;
         }
 
         .btn-primary:hover {
@@ -152,6 +163,7 @@
             gap: 10px;
             margin-bottom: 25px;
             flex-wrap: wrap;
+            width: 100%;
         }
 
         .pill-btn {
@@ -182,6 +194,7 @@
             display: grid;
             grid-template-columns: 1.15fr 0.85fr;
             gap: 20px;
+            width: 100%;
         }
 
         .glass-panel {
@@ -192,6 +205,8 @@
             box-shadow: var(--glass-shadow);
             padding: 24px;
             border-radius: var(--btn-radius);
+            width: 100%;
+            min-width: 0; /* Prevents flex/grid blowouts */
         }
 
         .color-row {
@@ -205,6 +220,8 @@
             border: var(--glass-border);
             padding: 8px;
             border-radius: var(--btn-radius);
+            width: 100%;
+            min-width: 0;
         }
 
         .color-picker-native {
@@ -229,6 +246,7 @@
             font-family: 'Inter', monospace;
             font-size: 14px;
             min-height: 40px;
+            min-width: 0;
         }
 
         .select-input {
@@ -255,6 +273,7 @@
             position: relative;
             padding: 20px;
             transition: background-color 0.15s ease;
+            width: 100%;
         }
 
         .target-box-interactive .text-input {
@@ -472,6 +491,7 @@
             border-radius: var(--btn-radius);
             border: var(--glass-border);
             transition: border-color 0.2s ease;
+            width: 100%;
         }
 
         .control-block-header {
@@ -503,6 +523,7 @@
             border-radius: var(--badge-radius);
             overflow: hidden;
             margin: 10px 0 20px 0;
+            width: 100%;
         }
 
         .match-bar-fill {
@@ -517,6 +538,7 @@
             display: flex;
             flex-direction: column;
             gap: 8px;
+            width: 100%;
         }
 
         .recipe-item {
@@ -532,6 +554,7 @@
             border-radius: var(--btn-radius);
             font-size: 14px;
             gap: 10px;
+            width: 100%;
         }
 
         .recipe-metrics {
@@ -551,6 +574,7 @@
             grid-template-columns: 1fr 1fr;
             gap: 12px;
             margin-top: 15px;
+            width: 100%;
         }
 
         .saved-grid {
@@ -558,6 +582,7 @@
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 14px;
             margin-top: 15px;
+            width: 100%;
         }
 
         .saved-card {
@@ -571,6 +596,7 @@
             flex-direction: column;
             gap: 10px;
             box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+            width: 100%;
         }
 
         .saved-card-header {
@@ -608,10 +634,10 @@
         }
 
         /* -------------------------------------------------------------
-           ADAPTIVE DEVICE MODES (Mobile, Tablet, Desktop)
+           ADAPTIVE DEVICE STYLING (Mobile, Tablet, Desktop)
            ------------------------------------------------------------- */
         
-        /* TABLETS & MEDIUM SCREENS (<= 920px) */
+        /* TABLETS (<= 920px) */
         @media (max-width: 920px) {
             body {
                 padding: 24px 16px;
@@ -628,19 +654,22 @@
             }
         }
 
-        /* MOBILE PHONES (<= 640px) */
+        /* MOBILE DEVICES (<= 640px) */
         @media (max-width: 640px) {
             body {
                 padding: 16px 12px;
+            }
+            .container {
+                max-width: 100%;
             }
             .brand-header {
                 margin-bottom: 20px;
             }
             .brand-logo {
-                max-height: 40px;
+                max-height: 38px;
             }
             h1 {
-                font-size: 34px;
+                font-size: 32px;
             }
             h2 {
                 font-size: 20px;
@@ -656,7 +685,7 @@
                 font-size: 13px;
             }
             .glass-panel {
-                padding: 16px;
+                padding: 14px;
             }
             .color-row {
                 padding: 6px 8px;
@@ -664,6 +693,9 @@
             .color-row .text-input {
                 font-size: 13px;
                 padding: 6px 8px;
+            }
+            .color-row span {
+                max-width: 90px !important;
             }
             .results-preview-wrap {
                 flex-direction: column;
@@ -690,21 +722,11 @@
                 grid-template-columns: 1fr;
             }
             .glass-picker-modal {
-                max-width: 95vw;
+                max-width: 92vw;
                 padding: 16px 12px;
             }
             .picker-sat-box {
                 height: 150px;
-            }
-        }
-
-        /* LARGE DESKTOPS (>= 1200px) */
-        @media (min-width: 1200px) {
-            .container {
-                max-width: 1100px;
-            }
-            .glass-panel {
-                padding: 28px;
             }
         }
     </style>
@@ -948,7 +970,6 @@
     let currentSat = 0.74;
     let currentVal = 0.74;
 
-    // Responsive Touch & Pointer Logic
     function getEventPos(e) {
         if (e.touches && e.touches.length > 0) {
             return { clientX: e.touches[0].clientX, clientY: e.touches[0].clientY };
@@ -959,7 +980,7 @@
     function openGlassPicker() {
         const overlay = document.getElementById("modal-overlay");
         overlay.classList.add("active");
-        document.body.style.overflow = "hidden"; // Prevent background scroll on mobile
+        document.body.style.overflow = "hidden";
     }
 
     function closeGlassPicker() {
@@ -968,7 +989,6 @@
         document.body.style.overflow = "";
     }
 
-    // Color Space Converters: RGB <-> HSV <-> LAB <-> HEX
     function hsvToRgb(h, s, v) {
         let r, g, b;
         let i = Math.floor(h * 6);
@@ -1090,7 +1110,6 @@
         calculateOptimalRecipe();
     }
 
-    // Interactive Drag Logic supporting Touch and Mouse
     function initPickerDrags() {
         const satBox = document.getElementById("picker-sat");
         const hueTrack = document.getElementById("hue-track");
@@ -1113,7 +1132,6 @@
             syncGlassPickerUI();
         }
 
-        // Mouse Events
         satBox.addEventListener('mousedown', (e) => {
             handleSatMove(e);
             function onMove(ev) { handleSatMove(ev); }
@@ -1136,7 +1154,6 @@
             window.addEventListener('mouseup', onUp);
         });
 
-        // Touch Events for Mobile and Tablet
         satBox.addEventListener('touchstart', (e) => {
             handleSatMove(e);
             function onTouchMove(ev) { handleSatMove(ev); }
@@ -1338,7 +1355,6 @@
         let bestDistance = Infinity;
         let bestRgb = { r: 255, g: 255, b: 255 };
 
-        // 1. Single Base Check
         for (let i = 0; i < baseInks.length; i++) {
             let weights = baseInks.map((_, idx) => (idx === i ? 1 : 0));
             let mixed = hexToRgb(baseInks[i].hex);
@@ -1350,7 +1366,6 @@
             }
         }
 
-        // 2. Pairwise Blends
         if (bestDistance > 0.5) {
             for (let i = 0; i < baseInks.length; i++) {
                 for (let j = i + 1; j < baseInks.length; j++) {
@@ -1373,7 +1388,6 @@
             }
         }
 
-        // 3. 3-Ink Blends
         if (bestDistance > 1.5) {
             for (let i = 0; i < baseInks.length; i++) {
                 for (let j = i + 1; j < baseInks.length; j++) {
