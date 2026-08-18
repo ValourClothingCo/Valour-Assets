@@ -61,6 +61,14 @@
             justify-content: center;
         }
 
+        /* Full Background Scroll Lock State */
+        body.modal-locked {
+            position: fixed;
+            width: 100%;
+            overflow: hidden;
+            touch-action: none;
+        }
+
         .container {
             max-width: 1050px;
             width: 100%;
@@ -306,6 +314,7 @@
             padding: 10px 16px;
         }
 
+        /* Modal Overlay with Overscroll Containment */
         .modal-backdrop {
             display: none;
             position: fixed;
@@ -319,6 +328,8 @@
             padding: 16px;
             opacity: 0;
             transition: opacity 0.25s ease;
+            overscroll-behavior: contain;
+            touch-action: auto;
         }
 
         .modal-backdrop.active {
@@ -340,6 +351,7 @@
             transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
             max-height: 90vh;
             overflow-y: auto;
+            overscroll-behavior: contain;
         }
 
         .glass-library-modal {
@@ -514,6 +526,8 @@
             display: flex;
             flex-direction: column;
             gap: 14px;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
         }
 
         .library-scroll-container::-webkit-scrollbar {
@@ -1069,7 +1083,11 @@
                 { name: "NoraGlo Emerald Green", hex: "#00A859" },
                 { name: "Aron Jet Black Dispersion", hex: "#1A1A1A" },
                 { name: "NoraGlo Fluorescent Pink", hex: "#FF007F" },
-                { name: "NoraGlo Fluorescent Green", hex: "#00FF66" }
+                { name: "NoraGlo Fluorescent Green", hex: "#00FF66" },
+                { name: "NoraGlo Fluorescent Chrome", hex: "#D4AF37" },
+                { name: "NoraGlo Fluorescent Magenta", hex: "#FF0090" },
+                { name: "NoraGlo Fluorescent Orange", hex: "#FF5F00" },
+                { name: "NoraGlo Fluorescent Yellow", hex: "#CCFF00" }
             ]
         },
         {
@@ -1096,7 +1114,6 @@
         }
     ];
 
-    // Full Split-Primary Palette with Fluorescent Green and Pidilite Blue BGN included
     let baseInks = [
         { id: 1, name: "Pidilite Red G", hex: "#DE2027" },
         { id: 2, name: "Pidilite Yellow 2G", hex: "#FEE715" },
@@ -1116,6 +1133,21 @@
     let currentSat = 0.40;
     let currentVal = 0.96;
 
+    // Scroll Position Preserving Lock
+    let scrollYOffset = 0;
+
+    function lockBodyScroll() {
+        scrollYOffset = window.scrollY || document.documentElement.scrollTop;
+        document.body.classList.add("modal-locked");
+        document.body.style.top = `-${scrollYOffset}px`;
+    }
+
+    function unlockBodyScroll() {
+        document.body.classList.remove("modal-locked");
+        document.body.style.top = "";
+        window.scrollTo(0, scrollYOffset);
+    }
+
     function getEventPos(e) {
         if (e.touches && e.touches.length > 0) {
             return { clientX: e.touches[0].clientX, clientY: e.touches[0].clientY };
@@ -1123,25 +1155,30 @@
         return { clientX: e.clientX, clientY: e.clientY };
     }
 
+    // Modal Control Functions
     function openGlassPicker() {
+        lockBodyScroll();
         document.getElementById("modal-overlay").classList.add("active");
-        document.body.style.overflow = "hidden";
     }
 
     function closeGlassPicker() {
         document.getElementById("modal-overlay").classList.remove("active");
-        document.body.style.overflow = "";
+        if (!document.getElementById("library-modal-overlay").classList.contains("active")) {
+            unlockBodyScroll();
+        }
     }
 
     function openLibraryModal() {
+        lockBodyScroll();
         document.getElementById("library-modal-overlay").classList.add("active");
-        document.body.style.overflow = "hidden";
         renderBrandLibrary(brandLibraryData);
     }
 
     function closeLibraryModal() {
         document.getElementById("library-modal-overlay").classList.remove("active");
-        document.body.style.overflow = "";
+        if (!document.getElementById("modal-overlay").classList.contains("active")) {
+            unlockBodyScroll();
+        }
     }
 
     function renderBrandLibrary(data) {
