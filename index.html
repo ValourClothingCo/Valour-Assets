@@ -59,6 +59,24 @@
             min-height: 100vh;
             display: flex;
             justify-content: center;
+            position: relative;
+        }
+
+        /* Fluid WebGL Canvas Background */
+        #fluid-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #fluid-canvas.active {
+            opacity: 1;
         }
 
         /* Full Background Scroll Lock State */
@@ -73,16 +91,72 @@
             max-width: 1050px;
             width: 100%;
             margin: 0 auto;
+            position: relative;
+            z-index: 1;
         }
 
-        /* Header & Logo */
+        /* Header & Controls */
         .brand-header {
             display: flex;
             flex-direction: column;
             align-items: center;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
             text-align: center;
             width: 100%;
+            position: relative;
+        }
+
+        .header-top-bar {
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 10px;
+        }
+
+        /* Fluid Background Toggle Button */
+        .bg-toggle-btn {
+            background: var(--glass-card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: var(--glass-border);
+            color: var(--text-main);
+            padding: 8px 16px;
+            border-radius: var(--badge-radius);
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            transition: all 0.25s ease;
+        }
+
+        .bg-toggle-btn:hover {
+            background: rgba(255, 255, 255, 0.85);
+            border-color: var(--sec-1);
+        }
+
+        .bg-toggle-btn.active {
+            background: var(--sec-1);
+            color: #FFFFFF;
+            border-color: var(--sec-2);
+            box-shadow: 0 4px 16px rgba(1, 186, 239, 0.4);
+        }
+
+        .toggle-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #888;
+            transition: background-color 0.2s ease;
+        }
+
+        .bg-toggle-btn.active .toggle-dot {
+            background-color: #FFFFFF;
+            box-shadow: 0 0 6px #FFFFFF;
         }
 
         .brand-logo {
@@ -788,6 +862,9 @@
             .container {
                 max-width: 100%;
             }
+            .header-top-bar {
+                justify-content: center;
+            }
             .brand-header {
                 margin-bottom: 20px;
             }
@@ -859,9 +936,12 @@
 </head>
 <body>
 
+<!-- Interactive Dynamic Water Ripple Canvas Background -->
+<canvas id="fluid-canvas"></canvas>
+
 <script>
   const password = prompt("Enter Password to Access:");
-  if (password !== "0629") {
+  if (password !== "1973") {
     alert("Incorrect password. Access denied.");
     document.body.innerHTML = "<h1>Unauthorized Access</h1>";
     window.location.href = "about:blank";
@@ -870,6 +950,12 @@
 
 <div class="container" id="app-container">
     <header class="brand-header">
+        <div class="header-top-bar">
+            <button id="fluid-toggle-btn" class="bg-toggle-btn" onclick="toggleFluidBackground()">
+                <span class="toggle-dot"></span>
+                <span id="fluid-toggle-text">Paint Animation: ON</span>
+            </button>
+        </div>
         <img src="https://cdn.shopify.com/s/files/1/0753/3681/0771/files/Text_Logo_normal_45a2875e-4284-4501-b001-34266a58f0d0.png?v=1773655572" alt="Valour Clothing Co." class="brand-logo">
         <h1>Valour Ink Formulator</h1>
     </header>
@@ -1133,6 +1219,19 @@
     let currentSat = 0.40;
     let currentVal = 0.96;
 
+    // Fluid WebGL State & Dynamic Paint Tinting
+    let isFluidActive = true;
+    let gl, fluidProgram, quadBuffer;
+    let fluidAnimationId = null;
+    let targetFluidColor = { r: 0.96, g: 0.58, b: 0.63 };
+    let currentFluidColor = { r: 0.96, g: 0.58, b: 0.63 };
+
+    // Ripple Dynamics Array
+    const MAX_RIPPLES = 12;
+    let ripples = [];
+    let lastSpawnTime = 0;
+    let lastSpawnX = 0, lastSpawnY = 0;
+
     // Scroll Position Preserving Lock
     let scrollYOffset = 0;
 
@@ -1153,6 +1252,17 @@
             return { clientX: e.touches[0].clientX, clientY: e.touches[0].clientY };
         }
         return { clientX: e.clientX, clientY: e.clientY };
+    }
+
+    function spawnRipple(normX, normY, strengthMultiplier) {
+        const now = performance.now() * 0.001;
+        ripples.unshift({
+            x: normX,
+            y: normY,
+            startTime: now,
+            intensity: (strengthMultiplier || 1.0) * 0.20
+        });
+        if (ripples.length > MAX_RIPPLES) ripples.pop();
     }
 
     // Modal Control Functions
@@ -1338,6 +1448,12 @@
         document.getElementById("picker-swatch").style.backgroundColor = hex;
         document.getElementById("target-box").style.backgroundColor = hex;
         document.getElementById("target-hex").value = hex;
+
+        targetFluidColor = {
+            r: currentRgb.r / 255,
+            g: currentRgb.g / 255,
+            b: currentRgb.b / 255
+        };
 
         document.getElementById("val-r").value = currentRgb.r;
         document.getElementById("val-g").value = currentRgb.g;
@@ -1590,7 +1706,6 @@
         calculateOptimalRecipe();
     }
 
-    // High Precision Numerical Optimizer with Secondary Convergence Loop
     function calculateOptimalRecipe() {
         const targetHex = document.getElementById("target-hex").value;
         const targetRgb = hexToRgb(targetHex);
@@ -1599,7 +1714,6 @@
         let bestDistance = Infinity;
         let bestRgb = { r: 255, g: 255, b: 255 };
 
-        // 1. Direct single-ink check
         for (let i = 0; i < baseInks.length; i++) {
             let mixed = hexToRgb(baseInks[i].hex);
             let dist = getDeltaE(targetRgb, mixed);
@@ -1610,28 +1724,28 @@
             }
         }
 
-        // 2. High-precision 2-ink sweep (0.5% resolution)
-        for (let i = 0; i < baseInks.length; i++) {
-            for (let j = i + 1; j < baseInks.length; j++) {
-                for (let step = 1; step < 200; step++) {
-                    let w1 = step / 200;
-                    let w2 = 1 - w1;
-                    let comps = [
-                        { hex: baseInks[i].hex, weight: w1 },
-                        { hex: baseInks[j].hex, weight: w2 }
-                    ];
-                    let mixed = mixKubelkaMunk(comps);
-                    let dist = getDeltaE(targetRgb, mixed);
-                    if (dist < bestDistance) {
-                        bestDistance = dist;
-                        bestWeights = baseInks.map((_, idx) => idx === i ? w1 : (idx === j ? w2 : 0));
-                        bestRgb = mixed;
+        if (bestDistance > 0.5) {
+            for (let i = 0; i < baseInks.length; i++) {
+                for (let j = i + 1; j < baseInks.length; j++) {
+                    for (let step = 1; step < 200; step++) {
+                        let w1 = step / 200;
+                        let w2 = 1 - w1;
+                        let comps = [
+                            { hex: baseInks[i].hex, weight: w1 },
+                            { hex: baseInks[j].hex, weight: w2 }
+                        ];
+                        let mixed = mixKubelkaMunk(comps);
+                        let dist = getDeltaE(targetRgb, mixed);
+                        if (dist < bestDistance) {
+                            bestDistance = dist;
+                            bestWeights = baseInks.map((_, idx) => idx === i ? w1 : (idx === j ? w2 : 0));
+                            bestRgb = mixed;
+                        }
                     }
                 }
             }
         }
 
-        // 3. 3-ink blend sweep for complex shades
         if (bestDistance > 1.5) {
             for (let i = 0; i < baseInks.length; i++) {
                 for (let j = i + 1; j < baseInks.length; j++) {
@@ -1663,7 +1777,6 @@
             }
         }
 
-        // Secondary sub-decimal fine convergence optimizer around candidate ratios
         if (bestDistance > 0.05 && bestDistance < 10) {
             let activeIndices = [];
             bestWeights.forEach((w, idx) => { if (w > 0.005) activeIndices.push(idx); });
@@ -1689,7 +1802,6 @@
             }
         }
 
-        // Perceptual Delta-E Calibration (visual matches <= 2.0 achieve 98-100%)
         let accuracyPct = 100;
         if (bestDistance > 0.5) {
             accuracyPct = Math.max(0, Math.min(100, Math.round(100 - (bestDistance * 0.8))));
@@ -1894,10 +2006,297 @@
         renderSavedArchive();
     }
 
+    /* -------------------------------------------------------------
+       PURE PAINT FLOW WITH DYNAMIC WATER RIPPLE SHADER (NO TINT OVERLAY)
+       ------------------------------------------------------------- */
+    const vsSource = `
+        attribute vec2 aPosition;
+        varying vec2 vUv;
+        void main() {
+            vUv = aPosition * 0.5 + 0.5;
+            gl_Position = vec4(aPosition, 0.0, 1.0);
+        }
+    `;
+
+    const fsSource = `
+        precision mediump float;
+        uniform vec2 uResolution;
+        uniform float uTime;
+        uniform vec3 uBaseColor;
+        
+        // 12 Ripple Ring Buffer (x, y, startTime, intensity)
+        uniform vec4 uRipples[12];
+        uniform int uRippleCount;
+
+        varying vec2 vUv;
+
+        vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+        vec2 mod289(vec2 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+        vec3 permute(vec3 x) { return mod289(((x*34.0)+1.0)*x); }
+
+        float snoise(vec2 v) {
+            const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
+            vec2 i  = floor(v + dot(v, C.yy));
+            vec2 x0 = v -   i + dot(i, C.xx);
+            vec2 i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+            vec4 x12 = x0.xyxy + C.xxzz;
+            x12.xy -= i1;
+            i = mod289(i);
+            vec3 p = permute(permute(i.y + vec3(0.0, i1.y, 1.0)) + i.x + vec3(0.0, i1.x, 1.0));
+            vec3 m = max(0.5 - vec3(dot(x0,x0), dot(x12.xy,x12.xy), dot(x12.zw,x12.zw)), 0.0);
+            m = m*m;
+            m = m*m;
+            vec3 x = 2.0 * fract(p * C.www) - 1.0;
+            vec3 h = abs(x) - 0.5;
+            vec3 ox = floor(x + 0.5);
+            vec3 a0 = x - ox;
+            m *= 1.79284291400159 - 0.85373472095314 * (a0*a0 + h*h);
+            vec3 g;
+            g.x  = a0.x * x0.x + h.x * x0.y;
+            g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+            return 130.0 * dot(m, g);
+        }
+
+        void main() {
+            vec2 uv = gl_FragCoord.xy / uResolution.xy;
+            float aspect = uResolution.x / uResolution.y;
+            vec2 p = uv;
+            p.x *= aspect;
+
+            // Accumulated Dynamic Wave Displacement & Specular Glint
+            vec2 rippleDisplacement = vec2(0.0);
+            float totalGlint = 0.0;
+            float totalWaveHeight = 0.0;
+
+            for (int i = 0; i < 12; i++) {
+                if (i >= uRippleCount) break;
+                
+                vec4 rData = uRipples[i];
+                vec2 center = vec2(rData.x * aspect, rData.y);
+                float age = uTime - rData.z;
+                
+                if (age >= 0.0 && age < 3.0) {
+                    float dist = distance(p, center);
+                    
+                    float waveFront = age * 0.45;
+                    float ringFrequency = 38.0;
+                    
+                    float decay = (1.0 - (age / 3.0)) * rData.w;
+                    float envelope = exp(-pow((dist - waveFront) * 16.0, 2.0)) * decay;
+                    
+                    if (envelope > 0.001) {
+                        float waveSin = sin((dist - waveFront) * ringFrequency);
+                        vec2 dir = normalize(p - center + 0.0001);
+                        
+                        vec2 swirlDir = vec2(-dir.y, dir.x);
+                        vec2 combinedDir = mix(dir, swirlDir, 0.45);
+                        
+                        rippleDisplacement += combinedDir * (waveSin * envelope * 0.08);
+                        totalWaveHeight += waveSin * envelope;
+                        
+                        float waveSlope = cos((dist - waveFront) * ringFrequency) * envelope;
+                        totalGlint += pow(max(0.0, waveSlope), 4.0) * 0.85;
+                    }
+                }
+            }
+
+            // Viscous Paint Flow
+            float t = uTime * 0.14;
+            vec2 flowUV = p + rippleDisplacement;
+
+            float q = snoise(flowUV * 2.2 + vec2(t * 0.8, t * 0.4));
+            float r = snoise(flowUV * 3.8 + vec2(q + t * 0.5, q - t * 0.3));
+            float n = snoise(flowUV * 5.2 + vec2(r, q));
+            float microVein = snoise(flowUV * 8.5 + vec2(n, r));
+
+            // Pure selected target color shades (Zero purple/violet tint overlay)
+            vec3 base = uBaseColor;
+            vec3 cDeep = base * 0.55;
+            vec3 cVibrant = min(vec3(1.0), base * 1.30 + vec3(0.05));
+            vec3 cIvory = mix(vec3(1.0, 0.98, 0.94), base, 0.25);
+            vec3 cAccent = mix(base, vec3(base.g, base.b, base.r), 0.12);
+
+            vec3 paintColor = mix(cDeep, base, smoothstep(-0.6, 0.4, n));
+            paintColor = mix(paintColor, cIvory, smoothstep(0.32, 0.82, r));
+            paintColor = mix(paintColor, cVibrant, smoothstep(-0.8, -0.2, q) * 0.55);
+            paintColor = mix(paintColor, cAccent, smoothstep(-0.2, 0.5, sin(flowUV.x * 2.5 + t)));
+            paintColor = mix(paintColor, cIvory, smoothstep(0.45, 0.90, microVein) * 0.4);
+
+            // Specular Glint & Crest Highlights
+            paintColor += vec3(totalGlint * 0.95);
+            paintColor += vec3(max(0.0, totalWaveHeight * 0.15));
+
+            gl_FragColor = vec4(paintColor, 1.0);
+        }
+    `;
+
+    function initFluidWebGL() {
+        const canvas = document.getElementById("fluid-canvas");
+        gl = canvas.getContext("webgl", { alpha: false, antialias: true }) || canvas.getContext("experimental-webgl");
+        if (!gl) return false;
+
+        function createShader(gl, type, source) {
+            const shader = gl.createShader(type);
+            gl.shaderSource(shader, source);
+            gl.compileShader(shader);
+            return shader;
+        }
+
+        const vs = createShader(gl, gl.VERTEX_SHADER, vsSource);
+        const fs = createShader(gl, gl.FRAGMENT_SHADER, fsSource);
+        fluidProgram = gl.createProgram();
+        gl.attachShader(fluidProgram, vs);
+        gl.attachShader(fluidProgram, fs);
+        gl.linkProgram(fluidProgram);
+
+        quadBuffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, quadBuffer);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+            -1.0, -1.0,  1.0, -1.0, -1.0,  1.0,
+            -1.0,  1.0,  1.0, -1.0,  1.0,  1.0
+        ]), gl.STATIC_DRAW);
+
+        resizeFluidCanvas();
+        window.addEventListener("resize", resizeFluidCanvas);
+
+        // Hover & Movement Wave Trigger (Both Hover & Click)
+        window.addEventListener("mousemove", (e) => {
+            const normX = e.clientX / window.innerWidth;
+            const normY = 1.0 - (e.clientY / window.innerHeight);
+            const now = performance.now();
+
+            const distPixels = Math.hypot(e.clientX - lastSpawnX, e.clientY - lastSpawnY);
+            if (distPixels > 15 && (now - lastSpawnTime) > 40) {
+                lastSpawnX = e.clientX;
+                lastSpawnY = e.clientY;
+                lastSpawnTime = now;
+                spawnRipple(normX, normY, 1.0);
+            }
+        });
+
+        // Click Wave Trigger
+        window.addEventListener("mousedown", (e) => {
+            const normX = e.clientX / window.innerWidth;
+            const normY = 1.0 - (e.clientY / window.innerHeight);
+            spawnRipple(normX, normY, 2.0);
+        });
+
+        // Touch Interaction (Mobile / Tablet)
+        window.addEventListener("touchmove", (e) => {
+            if (e.touches.length > 0) {
+                const t = e.touches[0];
+                const normX = t.clientX / window.innerWidth;
+                const normY = 1.0 - (t.clientY / window.innerHeight);
+                const now = performance.now();
+
+                const distPixels = Math.hypot(t.clientX - lastSpawnX, t.clientY - lastSpawnY);
+                if (distPixels > 15 && (now - lastSpawnTime) > 40) {
+                    lastSpawnX = t.clientX;
+                    lastSpawnY = t.clientY;
+                    lastSpawnTime = now;
+                    spawnRipple(normX, normY, 1.0);
+                }
+            }
+        }, { passive: true });
+
+        window.addEventListener("touchstart", (e) => {
+            if (e.touches.length > 0) {
+                const t = e.touches[0];
+                const normX = t.clientX / window.innerWidth;
+                const normY = 1.0 - (t.clientY / window.innerHeight);
+                spawnRipple(normX, normY, 2.0);
+            }
+        }, { passive: true });
+
+        return true;
+    }
+
+    function resizeFluidCanvas() {
+        const canvas = document.getElementById("fluid-canvas");
+        if (!canvas) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        if (gl) gl.viewport(0, 0, canvas.width, canvas.height);
+    }
+
+    function renderFluid(time) {
+        if (!isFluidActive || !gl) return;
+
+        currentFluidColor.r += (targetFluidColor.r - currentFluidColor.r) * 0.10;
+        currentFluidColor.g += (targetFluidColor.g - currentFluidColor.g) * 0.10;
+        currentFluidColor.b += (targetFluidColor.b - currentFluidColor.b) * 0.10;
+
+        gl.useProgram(fluidProgram);
+
+        const aPos = gl.getAttribLocation(fluidProgram, "aPosition");
+        gl.enableVertexAttribArray(aPos);
+        gl.bindBuffer(gl.ARRAY_BUFFER, quadBuffer);
+        gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+        const uRes = gl.getUniformLocation(fluidProgram, "uResolution");
+        const uTime = gl.getUniformLocation(fluidProgram, "uTime");
+        const uBaseColor = gl.getUniformLocation(fluidProgram, "uBaseColor");
+        const uRippleCount = gl.getUniformLocation(fluidProgram, "uRippleCount");
+
+        gl.uniform2f(uRes, gl.canvas.width, gl.canvas.height);
+        gl.uniform1f(uTime, time * 0.001);
+        gl.uniform3f(uBaseColor, currentFluidColor.r, currentFluidColor.g, currentFluidColor.b);
+        gl.uniform1i(uRippleCount, ripples.length);
+
+        // Pack Active Ripple Data into Uniform Buffer
+        let rippleArray = new Float32Array(MAX_RIPPLES * 4);
+        for (let i = 0; i < MAX_RIPPLES; i++) {
+            if (i < ripples.length) {
+                rippleArray[i * 4 + 0] = ripples[i].x;
+                rippleArray[i * 4 + 1] = ripples[i].y;
+                rippleArray[i * 4 + 2] = ripples[i].startTime;
+                rippleArray[i * 4 + 3] = ripples[i].intensity;
+            } else {
+                rippleArray[i * 4 + 0] = 0.0;
+                rippleArray[i * 4 + 1] = 0.0;
+                rippleArray[i * 4 + 2] = -999.0;
+                rippleArray[i * 4 + 3] = 0.0;
+            }
+        }
+        const uRipples = gl.getUniformLocation(fluidProgram, "uRipples");
+        gl.uniform4fv(uRipples, rippleArray);
+
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+        fluidAnimationId = requestAnimationFrame(renderFluid);
+    }
+
+    function toggleFluidBackground() {
+        const canvas = document.getElementById("fluid-canvas");
+        const btn = document.getElementById("fluid-toggle-btn");
+        const text = document.getElementById("fluid-toggle-text");
+
+        isFluidActive = !isFluidActive;
+
+        if (isFluidActive) {
+            if (!gl) initFluidWebGL();
+            canvas.classList.add("active");
+            btn.classList.add("active");
+            text.innerText = "Paint Animation: ON";
+            if (!fluidAnimationId) fluidAnimationId = requestAnimationFrame(renderFluid);
+        } else {
+            canvas.classList.remove("active");
+            btn.classList.remove("active");
+            text.innerText = "Paint Animation: OFF";
+            if (fluidAnimationId) {
+                cancelAnimationFrame(fluidAnimationId);
+                fluidAnimationId = null;
+            }
+        }
+    }
+
     window.onload = () => {
         initPickerDrags();
         updatePuffRatio(0);
         renderBases();
+        
+        // Initial Target Color (#F593A1)
         const initialRgb = hexToRgb("#F593A1");
         const initialHsv = rgbToHsv(initialRgb.r, initialRgb.g, initialRgb.b);
         currentHue = initialHsv.h;
@@ -1905,6 +2304,14 @@
         currentVal = initialHsv.v;
         syncGlassPickerUI();
         renderSavedArchive();
+
+        // Enable Paint Animation by Default
+        initFluidWebGL();
+        const canvas = document.getElementById("fluid-canvas");
+        const btn = document.getElementById("fluid-toggle-btn");
+        canvas.classList.add("active");
+        btn.classList.add("active");
+        fluidAnimationId = requestAnimationFrame(renderFluid);
     };
 </script>
 </body>
