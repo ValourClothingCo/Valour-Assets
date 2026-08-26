@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Valour Growth Dashboard</title>
+    
+    <!-- Direct Hosted CDN Favicon -->
+    <link rel="icon" type="image/png" href="https://cdn.shopify.com/s/files/1/0753/3681/0771/files/Valour_Chrome_Logo_1.png?v=1786793716">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --bg-page: #EFEFEF;
+            --text-main: #0E0E0E;
+            --sec-1: #01BAEF;
+            --sec-2: #00799C;
+            
+            /* Unified Frosted Glass Tokens */
+            --glass-bg: rgba(235, 235, 235, 0.62);
+            --glass-card-bg: rgba(255, 255, 255, 0.42);
+            --glass-inner-bg: rgba(255, 255, 255, 0.55);
+            --glass-blur: 24px;
+            --glass-border: 1px solid rgba(255, 255, 255, 0.75);
+            --glass-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
+            --badge-radius: 40px;
+            --btn-radius: 10px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #EFEFEF 0%, #E2E2E2 100%);
+            background-attachment: fixed;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            color: var(--text-main);
+            padding: 40px 20px;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .brand-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .brand-logo {
+            max-height: 48px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 48px;
+            line-height: 1.1;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        h2 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 24px;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            padding-bottom: 8px;
+        }
+
+        .btn-primary, .btn-secondary {
+            border-radius: var(--btn-radius);
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--sec-1);
+            color: #FFFFFF;
+            border: 1px solid var(--sec-2);
+            padding: 12px 18px;
+            min-height: 44px;
+        }
+
+        .btn-primary:active { transform: scale(0.98); }
+
+        .btn-secondary {
+            background: var(--glass-inner-bg);
+            backdrop-filter: blur(12px);
+            color: #000;
+            border: var(--glass-border);
+            padding: 10px 14px;
+            min-height: 40px;
+        }
+        .btn-secondary:hover { background: rgba(255, 255, 255, 0.75); }
+
+        .pill-toggle-group {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .pill-btn {
+            border: var(--glass-border);
+            background: var(--glass-card-bg);
+            backdrop-filter: blur(16px);
+            padding: 12px 24px;
+            border-radius: var(--badge-radius);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .pill-btn.active {
+            background: var(--sec-1);
+            color: #FFFFFF;
+            border-color: var(--sec-2);
+        }
+
+        .sections-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            border: var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            padding: 24px;
+            border-radius: var(--btn-radius);
+        }
+
+        .control-block {
+            margin-bottom: 15px;
+            background: var(--glass-inner-bg);
+            backdrop-filter: blur(12px);
+            padding: 14px 16px;
+            border-radius: var(--btn-radius);
+            border: var(--glass-border);
+        }
+
+        .control-block-header {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .input-row { display: flex; gap: 8px; }
+
+        .text-input {
+            background: rgba(255, 255, 255, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            color: var(--text-main);
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-family: 'Inter', monospace;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+        }
+
+        .metric-badge {
+            display: inline-block;
+            background: var(--sec-1);
+            color: #FFFFFF;
+            padding: 2px 12px;
+            border-radius: var(--badge-radius);
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+        }
+        .metric-badge.negative { background: #E72C35; }
+        .metric-badge.positive { background: #00A859; }
+
+        .recipe-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .recipe-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--glass-inner-bg);
+            border: var(--glass-border);
+            border-left: 8px solid var(--sec-1);
+            padding: 14px 16px;
+            border-radius: var(--btn-radius);
+        }
+
+        .recipe-metrics {
+            font-family: 'Inter', monospace;
+            font-weight: 700;
+            font-size: 16px;
+            text-align: right;
+        }
+
+        /* Chart Canvas Wrappers */
+        .chart-container {
+            position: relative;
+            height: 280px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Modals */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(8px);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+        .modal-backdrop.active { display: flex; opacity: 1; }
+
+        .glass-modal {
+            background: rgba(245, 245, 245, 0.85);
+            backdrop-filter: blur(28px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
+            border-radius: 14px;
+            padding: 24px;
+            width: 100%;
+            max-width: 420px;
+            transform: scale(0.95);
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            display: none;
+        }
+        .modal-backdrop.active .glass-modal { transform: scale(1); }
+
+        .modal-header {
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;
+        }
+        .modal-title {
+            font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 800; text-transform: uppercase;
+        }
+        .close-btn { background: none; border: none; font-size: 24px; cursor: pointer; color: #555; }
+
+        .modal-calc-field {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px dashed rgba(0,0,0,0.1);
+        }
+        .modal-calc-field label { font-weight: 600; font-size: 13px; color: #333; }
+        .modal-calc-field input {
+            width: 100px; text-align: right; padding: 8px; border-radius: 6px;
+            border: 1px solid rgba(255,255,255,0.8); background: rgba(255,255,255,0.9);
+            font-family: 'Inter', monospace; font-weight: 600;
+        }
+
+        .modal-total-bar {
+            background: var(--sec-1); color: white; padding: 16px; border-radius: 8px;
+            display: flex; justify-content: space-between; align-items: center; margin: 20px 0;
+            font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700; text-transform: uppercase;
+        }
+
+        .saved-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-top: 15px;
+        }
+        .saved-card {
+            background: var(--glass-inner-bg); border: var(--glass-border); border-radius: var(--btn-radius);
+            padding: 14px; display: flex; flex-direction: column; gap: 10px;
+        }
+
+        @media (max-width: 920px) {
+            .sections-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header class="brand-header">
+        <img src="https://cdn.shopify.com/s/files/1/0753/3681/0771/files/Text_Logo_normal_45a2875e-4284-4501-b001-34266a58f0d0.png?v=1773655572" alt="Valour Clothing Co." class="brand-logo">
+        <h1>Business Growth Dashboard</h1>
+    </header>
+
+    <div class="pill-toggle-group">
+        <button class="pill-btn active" id="mode-monthly" onclick="setMode('monthly')">Monthly Forecast</button>
+        <button class="pill-btn" id="mode-quarterly" onclick="setMode('quarterly')">Quarterly Forecast</button>
+        <button class="pill-btn" id="mode-annually" onclick="setMode('annually')">Annual Forecast</button>
+    </div>
+
+    <!-- MAIN DASHBOARD GRID -->
+    <div class="sections-grid">
+        <!-- 1. INPUTS -->
+        <div class="glass-panel">
+            <h2>Revenue Drivers & Costs</h2>
+            
+            <div class="control-block">
+                <div class="control-block-header"><span>Website Traffic / Visitors</span><span style="color:var(--sec-2); font-weight: 500;">CR% Calc</span></div>
+                <input type="number" id="input-traffic" class="text-input" value="6500" oninput="calculateMetrics()">
+            </div>
+
+            <div class="control-block">
+                <div class="control-block-header"><span>Total Ad / Marketing Spend (₹)</span></div>
+                <input type="number" id="input-spend" class="text-input" value="50000" oninput="calculateMetrics()">
+            </div>
+
+            <div class="control-block">
+                <div class="control-block-header"><span>Total Orders / New Customers</span></div>
+                <input type="number" id="input-orders" class="text-input" value="120" oninput="calculateMetrics()">
+            </div>
+
+            <div class="control-block">
+                <div class="control-block-header"><span>Average Order Value - AOV (₹)</span></div>
+                <div class="input-row">
+                    <input type="number" id="input-aov" class="text-input" value="1800" oninput="calculateMetrics()">
+                    <button class="btn-secondary" onclick="openModal('aov-modal')" title="Calculate AOV">🧮</button>
+                </div>
+            </div>
+
+            <div class="control-block">
+                <div class="control-block-header"><span>Purchases Per Cust. (Yearly Freq.)</span></div>
+                <input type="number" id="input-freq" class="text-input" value="1.5" step="0.1" oninput="calculateMetrics()">
+            </div>
+
+            <div class="control-block">
+                <div class="control-block-header"><span>Avg. Cost of Goods Sold - COGS (₹)</span><span style="color:var(--sec-2); font-weight: 500;">Per Order</span></div>
+                <div class="input-row">
+                    <input type="number" id="input-cogs" class="text-input" value="650" oninput="calculateMetrics()">
+                    <button class="btn-secondary" onclick="openModal('cogs-modal')" title="Calculate COGS">🧮</button>
+                </div>
+            </div>
+
+            <div class="control-block" style="margin-bottom: 0;">
+                <div class="control-block-header"><span>Fixed Operational Costs (₹)</span><span style="color:var(--sec-2); font-weight: 500;">Shopify, Staff, Misc</span></div>
+                <input type="number" id="input-fixed" class="text-input" value="15000" oninput="calculateMetrics()">
+            </div>
+        </div>
+
+        <!-- 2. CALCULATED METRICS -->
+        <div class="glass-panel">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+                <h2>Financial Summary</h2>
+                <div><span id="badge-status" class="metric-badge">PROFITABLE</span></div>
+            </div>
+
+            <ul class="recipe-list">
+                <li class="recipe-item" style="border-left-color: #01BAEF;">
+                    <div>
+                        <strong style="font-family:'Barlow Condensed', sans-serif; font-size:20px; text-transform: uppercase;">Total Revenue</strong>
+                        <div style="font-size:12px; color:#555; margin-top:4px;">Conv. Rate: <span id="out-cr" style="font-weight:700; color:#000;">0%</span></div>
+                    </div>
+                    <div class="recipe-metrics" id="out-revenue">₹0</div>
+                </li>
+
+                <li class="recipe-item" style="border-left-color: #E65A1E;">
+                    <div>
+                        <strong style="font-family:'Barlow Condensed', sans-serif; font-size:20px; text-transform: uppercase;">CAC (Cost Per Acquisition)</strong>
+                        <div style="font-size:12px; color:#555; margin-top:4px;">Cost to acquire 1 customer</div>
+                    </div>
+                    <div class="recipe-metrics" id="out-cac">₹0</div>
+                </li>
+
+                <li class="recipe-item" style="border-left-color: #6F2C82;">
+                    <div>
+                        <strong style="font-family:'Barlow Condensed', sans-serif; font-size:20px; text-transform: uppercase;">ROAS / Break-Even ROAS</strong>
+                        <div style="font-size:12px; color:#555; margin-top:4px;">Return on Ad Spend</div>
+                    </div>
+                    <div class="recipe-metrics"><span id="out-roas">0x</span> <span style="color:#aaa; font-size:14px; font-weight:500;">/ <span id="out-beroas">0x</span></span></div>
+                </li>
+
+                <li class="recipe-item" style="border-left-color: #FEE715;">
+                    <div>
+                        <strong style="font-family:'Barlow Condensed', sans-serif; font-size:20px; text-transform: uppercase;">LTV (Lifetime Value) & Ratio</strong>
+                        <div style="font-size:12px; color:#555; margin-top:4px;">LTV:CAC Ratio (Target: > 3.0x)</div>
+                    </div>
+                    <div class="recipe-metrics"><span id="out-ltv">₹0</span> <span style="color:#aaa; font-size:14px; font-weight:500;">/ <span id="out-ltv-ratio">0x</span></span></div>
+                </li>
+
+                <li class="recipe-item" style="border-left-color: #00A859;">
+                    <div>
+                        <strong style="font-family:'Barlow Condensed', sans-serif; font-size:20px; text-transform: uppercase;">Gross Profit</strong>
+                        <div style="font-size:12px; color:#555; margin-top:4px;">Revenue minus COGS (<span id="out-gross-margin">0%</span>)</div>
+                    </div>
+                    <div class="recipe-metrics" id="out-gross">₹0</div>
+                </li>
+
+                <li class="recipe-item" id="net-profit-card" style="border-left-color: #1A1A1A;">
+                    <div>
+                        <strong style="font-family:'Barlow Condensed', sans-serif; font-size:20px; text-transform: uppercase;">Net Profit</strong>
+                        <div style="font-size:12px; color:#555; margin-top:4px;">After all costs (<span id="out-net-margin">0%</span>)</div>
+                    </div>
+                    <div class="recipe-metrics" id="out-net">₹0</div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 3. VISUAL INSIGHTS (CHARTS) -->
+    <div class="sections-grid">
+        <div class="glass-panel">
+            <h2>Cost Breakdown</h2>
+            <div class="chart-container">
+                <canvas id="costPieChart"></canvas>
+            </div>
+        </div>
+        <div class="glass-panel">
+            <h2>Unit Economics (Per Order)</h2>
+            <div class="chart-container">
+                <canvas id="unitBarChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Actions & Archives -->
+    <div class="glass-panel">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px;">
+            <button class="btn-primary" onclick="copyMetricsToClipboard()">📋 Copy Full Report</button>
+            <button class="btn-secondary" style="font-weight:700;" onclick="saveCurrentScenario()">💾 Save Scenario to Archive</button>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; border-top: 1px solid rgba(0,0,0,0.1); padding-top: 20px;">
+            <h2>Saved Scenarios</h2>
+            <button class="btn-secondary" style="padding:4px 10px; font-size:12px; min-height:30px;" onclick="clearScenarios()">Clear Archive</button>
+        </div>
+        <div id="saved-archive-grid" class="saved-grid"></div>
+    </div>
+</div>
+
+<!-- CALCULATOR MODALS -->
+<div id="modal-backdrop" class="modal-backdrop" onclick="closeModals()">
+    <!-- COGS Calculator -->
+    <div id="cogs-modal" class="glass-modal" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <span class="modal-title">Calculate COGS</span>
+            <button class="close-btn" onclick="closeModals()">✕</button>
+        </div>
+        <div class="modal-calc-field">
+            <label>Garment / Blank Cost (₹)</label>
+            <input type="number" id="cogs-blank" value="0" oninput="updateCogsTotal()">
+        </div>
+        <div class="modal-calc-field">
+            <label>Printing / Mfg (₹)</label>
+            <input type="number" id="cogs-print" value="0" oninput="updateCogsTotal()">
+        </div>
+        <div class="modal-calc-field">
+            <label>Labels & Packing (₹)</label>
+            <input type="number" id="cogs-pack" value="0" oninput="updateCogsTotal()">
+        </div>
+        <div class="modal-calc-field">
+            <label>Forward Shipping (₹)</label>
+            <input type="number" id="cogs-ship" value="0" oninput="updateCogsTotal()">
+        </div>
+        <div class="modal-calc-field" style="border-bottom: none;">
+            <label>Misc (Inserts, etc) (₹)</label>
+            <input type="number" id="cogs-misc" value="0" oninput="updateCogsTotal()">
+        </div>
+        <div class="modal-total-bar">
+            <span>Total COGS</span><span id="cogs-total-display">₹0.00</span>
+        </div>
+        <button class="btn-primary" style="width: 100%;" onclick="applyCogs()">Apply to Dashboard</button>
+    </div>
+
+    <!-- AOV Calculator -->
+    <div id="aov-modal" class="glass-modal" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <span class="modal-title">Calculate AOV</span>
+            <button class="close-btn" onclick="closeModals()">✕</button>
+        </div>
+        <div class="modal-calc-field">
+            <label>Total Period Revenue (₹)</label>
+            <input type="number" id="aov-revenue" value="0" oninput="updateAovTotal()">
+        </div>
+        <div class="modal-calc-field" style="border-bottom: none;">
+            <label>Total Number of Orders</label>
+            <input type="number" id="aov-orders" value="0" oninput="updateAovTotal()">
+        </div>
+        <div class="modal-total-bar">
+            <span>Calculated AOV</span><span id="aov-total-display">₹0.00</span>
+        </div>
+        <button class="btn-primary" style="width: 100%;" onclick="applyAov()">Apply to Dashboard</button>
+    </div>
+</div>
+
+<script>
+    let currentMode = 'monthly';
+    let costChartInstance = null;
+    let unitChartInstance = null;
+    
+    const formatINR = (num) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(num);
+    const formatPct = (num) => (num * 100).toFixed(1) + '%';
+    const formatMult = (num) => num.toFixed(2) + 'x';
+
+    function setMode(mode) {
+        currentMode = mode;
+        document.getElementById("mode-monthly").classList.toggle("active", mode === 'monthly');
+        document.getElementById("mode-quarterly").classList.toggle("active", mode === 'quarterly');
+        document.getElementById("mode-annually").classList.toggle("active", mode === 'annually');
+        calculateMetrics();
+    }
+
+    function calculateMetrics() {
+        // Inputs
+        let traffic = parseFloat(document.getElementById('input-traffic').value) || 0;
+        let spend = parseFloat(document.getElementById('input-spend').value) || 0;
+        let orders = parseFloat(document.getElementById('input-orders').value) || 0;
+        let aov = parseFloat(document.getElementById('input-aov').value) || 0;
+        let cogs = parseFloat(document.getElementById('input-cogs').value) || 0;
+        let fixed = parseFloat(document.getElementById('input-fixed').value) || 0;
+        let freq = parseFloat(document.getElementById('input-freq').value) || 1;
+
+        const mult = currentMode === 'monthly' ? 1 : (currentMode === 'quarterly' ? 3 : 12);
+        traffic *= mult; spend *= mult; orders *= mult; fixed *= mult;
+
+        // Core Financials
+        const revenue = orders * aov;
+        const cac = orders > 0 ? spend / orders : 0;
+        const roas = spend > 0 ? revenue / spend : 0;
+        const conversionRate = traffic > 0 ? (orders / traffic) : 0;
+        
+        const totalCogs = orders * cogs;
+        const grossProfitPerUnit = aov - cogs;
+        const grossMargin = aov > 0 ? (grossProfitPerUnit / aov) : 0;
+        const totalGrossProfit = orders * grossProfitPerUnit;
+        
+        const netProfit = totalGrossProfit - spend - fixed;
+        const netMargin = revenue > 0 ? (netProfit / revenue) : 0;
+        const breakEvenRoas = grossMargin > 0 ? (1 / grossMargin) : 0;
+
+        // LTV & Ratios
+        const ltvRevenue = aov * freq;
+        const ltvGrossProfit = grossProfitPerUnit * freq;
+        const ltvCacRatio = cac > 0 ? (ltvGrossProfit / cac) : 0; // Standard DTC uses Gross Profit LTV
+        
+        // Update DOM
+        document.getElementById('out-cr').innerText = formatPct(conversionRate);
+        document.getElementById('out-revenue').innerText = formatINR(revenue);
+        document.getElementById('out-cac').innerText = formatINR(cac);
+        document.getElementById('out-roas').innerText = formatMult(roas);
+        document.getElementById('out-beroas').innerText = formatMult(breakEvenRoas);
+        
+        document.getElementById('out-ltv').innerText = formatINR(ltvRevenue);
+        document.getElementById('out-ltv-ratio').innerText = formatMult(ltvCacRatio);
+        document.getElementById('out-ltv-ratio').style.color = ltvCacRatio >= 3 ? '#00A859' : (ltvCacRatio >= 1 ? '#E65A1E' : '#E72C35');
+
+        document.getElementById('out-gross').innerText = formatINR(totalGrossProfit);
+        document.getElementById('out-gross-margin').innerText = formatPct(grossMargin);
+        
+        const netEl = document.getElementById('out-net');
+        netEl.innerText = formatINR(netProfit);
+        netEl.style.color = netProfit >= 0 ? '#00A859' : '#E72C35';
+        document.getElementById('out-net-margin').innerText = formatPct(netMargin);
+        document.getElementById('net-profit-card').style.borderLeftColor = netProfit >= 0 ? '#00A859' : '#E72C35';
+
+        const badge = document.getElementById('badge-status');
+        if (netProfit > 0) { badge.innerText = "PROFITABLE"; badge.className = "metric-badge positive"; }
+        else if (netProfit < 0) { badge.innerText = "AT A LOSS"; badge.className = "metric-badge negative"; }
+        else { badge.innerText = "BREAK-EVEN"; badge.className = "metric-badge"; }
+
+        // Update Charts
+        updateCharts(totalCogs, spend, fixed, netProfit, aov, cogs, cac, fixed/orders);
+    }
+
+    // --- CHART.JS INTEGRATION ---
+    Chart.defaults.font.family = "'Inter', sans-serif";
+    Chart.defaults.color = '#333';
+    
+    function updateCharts(totalCogs, spend, fixed, netProfit, aov, cogsPerUnit, cac, fixedPerUnit) {
+        // 1. Cost Breakdown Doughnut
+        const pieCtx = document.getElementById('costPieChart').getContext('2d');
+        const pieData = [totalCogs, spend, fixed];
+        const pieLabels = ['COGS', 'Ad Spend', 'Fixed Costs'];
+        const pieColors = ['#FEE715', '#E65A1E', '#6F2C82'];
+        
+        if (netProfit > 0) {
+            pieData.push(netProfit);
+            pieLabels.push('Net Profit');
+            pieColors.push('#00A859');
+        }
+
+        if (costChartInstance) costChartInstance.destroy();
+        costChartInstance = new Chart(pieCtx, {
+            type: 'doughnut',
+            data: {
+                labels: pieLabels,
+                datasets: [{
+                    data: pieData,
+                    backgroundColor: pieColors,
+                    borderWidth: 2,
+                    borderColor: 'rgba(255, 255, 255, 0.8)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '65%',
+                plugins: {
+                    legend: { position: 'right', labels: { font: { weight: '600' } } },
+                    tooltip: { callbacks: { label: (ctx) => ` ${ctx.label}: ${formatINR(ctx.raw)}` } }
+                }
+            }
+        });
+
+        // 2. Unit Economics Bar Chart
+        const barCtx = document.getElementById('unitBarChart').getContext('2d');
+        const profitPerUnit = aov - cogsPerUnit - cac - (isFinite(fixedPerUnit) ? fixedPerUnit : 0);
+        
+        if (unitChartInstance) unitChartInstance.destroy();
+        unitChartInstance = new Chart(barCtx, {
+            type: 'bar',
+            data: {
+                labels: ['AOV (Revenue)', 'Cost Breakdown per Order'],
+                datasets: [
+                    { label: 'AOV', data: [aov, 0], backgroundColor: '#01BAEF', borderRadius: 4 },
+                    { label: 'COGS', data: [0, cogsPerUnit], backgroundColor: '#FEE715', borderRadius: 4 },
+                    { label: 'CAC', data: [0, cac], backgroundColor: '#E65A1E', borderRadius: 4 },
+                    { label: 'Fixed Costs', data: [0, isFinite(fixedPerUnit) ? fixedPerUnit : 0], backgroundColor: '#6F2C82', borderRadius: 4 },
+                    { label: 'Net Profit', data: [0, Math.max(0, profitPerUnit)], backgroundColor: '#00A859', borderRadius: 4 },
+                    { label: 'Net Loss', data: [0, Math.min(0, profitPerUnit)], backgroundColor: '#E72C35', borderRadius: 4 }
+                ]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                scales: { 
+                    x: { stacked: true, grid: { display: false } }, 
+                    y: { stacked: true, beginAtZero: true, border: { dash: [4, 4] } }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { callbacks: { label: (ctx) => ` ${ctx.dataset.label}: ${formatINR(ctx.raw)}` } }
+                }
+            }
+        });
+    }
+
+    // --- MODALS ---
+    function openModal(modalId) {
+        document.getElementById('modal-backdrop').classList.add('active');
+        document.getElementById('cogs-modal').style.display = 'none';
+        document.getElementById('aov-modal').style.display = 'none';
+        document.getElementById(modalId).style.display = 'block';
+    }
+    function closeModals() { document.getElementById('modal-backdrop').classList.remove('active'); }
+
+    // COGS Calc
+    function updateCogsTotal() {
+        const total = ['blank', 'print', 'pack', 'ship', 'misc'].reduce((sum, id) => sum + (parseFloat(document.getElementById(`cogs-${id}`).value) || 0), 0);
+        document.getElementById('cogs-total-display').innerText = formatINR(total);
+        return total;
+    }
+    function applyCogs() {
+        document.getElementById('input-cogs').value = updateCogsTotal().toFixed(0);
+        calculateMetrics(); closeModals();
+    }
+
+    // AOV Calc
+    function updateAovTotal() {
+        const rev = parseFloat(document.getElementById('aov-revenue').value) || 0;
+        const ord = parseFloat(document.getElementById('aov-orders').value) || 0;
+        const total = ord > 0 ? (rev / ord) : 0;
+        document.getElementById('aov-total-display').innerText = formatINR(total);
+        return total;
+    }
+    function applyAov() {
+        document.getElementById('input-aov').value = updateAovTotal().toFixed(0);
+        calculateMetrics(); closeModals();
+    }
+
+    // --- ARCHIVES ---
+    function getArchive() { try { return JSON.parse(localStorage.getItem("valour_biz_archive")) || []; } catch { return []; } }
+    
+    function saveCurrentScenario() {
+        const name = prompt("Name this scenario:", `Scenario ${new Date().toLocaleDateString()}`);
+        if (!name) return;
+        const entry = {
+            id: Date.now(), name, mode: currentMode,
+            traffic: document.getElementById('input-traffic').value,
+            spend: document.getElementById('input-spend').value,
+            orders: document.getElementById('input-orders').value,
+            aov: document.getElementById('input-aov').value,
+            freq: document.getElementById('input-freq').value,
+            cogs: document.getElementById('input-cogs').value,
+            fixed: document.getElementById('input-fixed').value,
+            revenue: document.getElementById('out-revenue').innerText,
+            net: document.getElementById('out-net').innerText,
+            roas: document.getElementById('out-roas').innerText
+        };
+        const archive = getArchive(); archive.unshift(entry);
+        localStorage.setItem("valour_biz_archive", JSON.stringify(archive));
+        renderArchive();
+    }
+
+    function renderArchive() {
+        const container = document.getElementById("saved-archive-grid");
+        const archive = getArchive();
+        container.innerHTML = archive.length === 0 ? `<div style="grid-column:1/-1;text-align:center;color:#666;">No saved scenarios.</div>` : '';
+        
+        archive.forEach(item => {
+            const card = document.createElement("div"); card.className = "saved-card";
+            card.innerHTML = `
+                <div class="saved-card-title">${item.name}</div>
+                <div style="font-size:12px; color:#666; margin-bottom: 8px;">${item.mode.toUpperCase()}</div>
+                <div style="font-family:monospace; font-size:13px; line-height:1.6;">
+                    • Rev: ${item.revenue}<br>• Net: ${item.net}<br>• ROAS: ${item.roas}
+                </div>
+                <div style="display:flex; gap:6px; margin-top:8px;">
+                    <button class="btn-primary" style="padding:6px 10px; font-size:12px; flex-grow:1;" onclick="loadScenario(${item.id})">Load</button>
+                    <button class="btn-secondary" style="padding:6px 8px; font-size:12px; color:#c00;" onclick="deleteScenario(${item.id})">✕</button>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    function loadScenario(id) {
+        const item = getArchive().find(i => i.id === id);
+        if (!item) return;
+        setMode(item.mode);
+        ['traffic','spend','orders','aov','freq','cogs','fixed'].forEach(key => document.getElementById(`input-${key}`).value = item[key] || 0);
+        calculateMetrics(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    
+    function deleteScenario(id) {
+        localStorage.setItem("valour_biz_archive", JSON.stringify(getArchive().filter(i => i.id !== id))); renderArchive();
+    }
+    function clearScenarios() {
+        if(confirm("Clear all scenarios?")) { localStorage.removeItem("valour_biz_archive"); renderArchive(); }
+    }
+
+    function copyMetricsToClipboard() {
+        let txt = `VALOUR BUSINESS DASHBOARD - ${currentMode.toUpperCase()}\n`;
+        txt += `Revenue: ${document.getElementById('out-revenue').innerText}\n`;
+        txt += `CAC: ${document.getElementById('out-cac').innerText}\n`;
+        txt += `LTV to CAC Ratio: ${document.getElementById('out-ltv-ratio').innerText}\n`;
+        txt += `ROAS: ${document.getElementById('out-roas').innerText}\n`;
+        txt += `Net Profit: ${document.getElementById('out-net').innerText} (${document.getElementById('out-net-margin').innerText})\n`;
+        navigator.clipboard.writeText(txt).then(() => alert("Report copied!"));
+    }
+
+    window.onload = () => { calculateMetrics(); renderArchive(); };
+</script>
+</body>
+</html>
